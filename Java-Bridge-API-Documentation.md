@@ -569,3 +569,79 @@
       "status" : "Failure",
       "statusMessage" : "Session Expired. Please login again."
     }
+
+
+## Orderbook - Method - GET
+
+   Orderbook retrieves and displays details of all orders placed by the user on a specific day. This API returns all states of the orders, namely, open, pending, rejected and executed ones.
+
+        
+### Parameters:
+
+    sessionToken
+    
+### Sample code:
+
+    UserRequest userLimitRequest = new UserRequest("ab8846fb77cee33c1aa175d5a6dac7ca");
+    OrderBookResponse orderBook = httpConnection.getOrderBook(userLimitRequest);
+
+    ObjectMapper objectMapper = new ObjectMapper();
+    String prettyJsonString = objectMapper.writerWithDefaultPrettyPrinter().writeValueAsString(orderBook);
+    System.out.println("order book res --->>>  " + prettyJsonString);
+
+    
+### Example request:
+    
+    https://api.stocknote.com/order/orderBook
+    
+### Response:  
+
+### Example output of successful
+
+    {
+  "serverTime" : "29/05/20 15:43:49",
+  "msgId" : "d2b6770c-348b-4bd0-91fa-feb5b3d10d8d",
+  "status" : "Success",
+  "orderBookDetails" : [ {
+    "orderNumber" : "200529000000200",
+    "exchange" : "NSE",
+    "tradingSymbol" : "RELIANCE",
+    "transactionType" : "SELL",
+    "productCode" : "CO",
+    "orderValue" : "0.0",
+    "orderTime" : "29-May-2020 15:02:02",
+    "userId" : "DA35672",
+    "orderType" : "SL-M",
+    "orderPrice" : "1290.00",
+    "triggerPrice" : "1290.00",
+    "orderValidity" : "DAY",
+    "orderStatus" : "Trigger Pending",
+    "filledQuantity" : "0",
+    "fillPrice" : "0.00",
+    "averagePrice" : "0.00",
+    "rejectionReason" : "--",
+    "exchangeConfirmationTime" : "29-May-2020 15:02:02",
+    "coverOrderPercentage" : "0.05",
+    "orderRemarks" : "--",
+    "exchangeOrderNumber" : "1100000000085407",
+    "symbol" : "2885_NSE",
+    "displayStrikePrice" : "00.00",
+    "displayNetQuantity" : "1",
+    "status" : "Trigger Pending",
+    "exchangeStatus" : "trigger pending",
+    "expiry" : "NA",
+    "pendingQuantity" : "1",
+    "totalQuanity" : "1",
+    "optionType" : "XX",
+    "orderPlaceBy" : "--"
+  } ]
+}
+
+ 
+### Example output of error condition
+
+    {
+      "serverTime" : "29/05/20 15:34:42",
+      "status" : "Failure",
+      "statusMessage" : "Session Expired. Please login again."
+    }
