@@ -721,3 +721,49 @@
       "status" : "Failure",
       "statusMessage" : "Session Expired. Please login again."
     }
+
+
+## User Holdings - Method - GET
+
+   Get the details of the Stocks which client is holding. Here, you will be able to get the Client holdings which are bought under ‘CNC’ product type and are not sold yet.
+
+        
+### Parameters:
+
+    sessionToken
+    
+### Sample code:
+
+    UserRequest userRequest = new UserRequest("ab8846fb77cee33c1aa175d5a6dac7ca");
+    HoldingResponse holding = httpConnection.getHolding(userRequest);
+
+    ObjectMapper objectMapper = new ObjectMapper();
+    String prettyJsonString = objectMapper.writerWithDefaultPrettyPrinter().writeValueAsString(holding);
+    System.out.println("get holding res --->>>  " + prettyJsonString);
+    
+### Example request:
+    
+    https://api.stocknote.com/holding/getHoldings
+    
+### Response:  
+
+### Example output of successful
+
+#   need to change response
+
+    {
+      "serverTime" : "29/05/20 16:14:42",
+      "msgId" : "74ce7abe-31dc-48bb-9637-ceb90cb6330d",
+      "status" : "Failure",
+      "statusMessage" : "No Holdings found ! "
+    }
+
+ 
+### Example output of error condition
+
+    {
+      "serverTime" : "29/05/20 16:14:42",
+      "msgId" : "74ce7abe-31dc-48bb-9637-ceb90cb6330d",
+      "status" : "Failure",
+      "statusMessage" : "No Holdings found ! "
+    }
