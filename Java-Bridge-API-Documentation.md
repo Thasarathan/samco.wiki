@@ -168,8 +168,8 @@
               "quantity": "11179",
               "price": "151.20"
           }
-      ],``
-      "listingId": "3045_NSE"````
+      ],
+      "listingId": "3045_NSE"
       }
  
 ### Example output of error condition
@@ -179,4 +179,80 @@
       "validationErrors": [
           "Please enter a valid exchange - BSE/NSE/NFO/CDS/MCX"
        ]
+    }
+
+## Quote api - Method - GET
+
+   This API is used to search equity, derivatives and commodity scrips based on user provided search symbol and exchange name.
+
+   To access Equity Search api we have to pass these input's 1. session 2. exchange 3. symbol and it will return EquitySearchResponse
+
+### Parameters:
+
+    sessionToken, exchange, symbol
+    
+### Sample code:
+
+    EquitySearchRequest equitySearchRequest = new EquitySearchRequest("a51a7bd8f0e46c304536f4719c872ea7", "MCX",
+					"GOLD");
+    EquitySearchResponse equitySearchDetails = httpConnection.getEquitySearchDetails(equitySearchRequest);
+    
+    ObjectMapper objectMapper = new ObjectMapper();
+    String prettyJsonString = objectMapper.writerWithDefaultPrettyPrinter()
+    			.writeValueAsString(equitySearchDetails);
+    System.out.println("equity search res --->>>  " + prettyJsonString);
+    
+### Example request:
+    
+    https://api.stocknote.com/eqDervSearch/search?exchange=MCX&searchSymbolName=GOLD
+    
+### Response:  
+
+### Example output of successful
+
+    {
+      "msgId" : "7356eb6b-ab17-4b2c-84e7-46c9280e15d4",
+      "status" : "Success",
+      "statusMessage" : "Request Successful",
+      "commodityValues" : [ {
+      "tradingSymbol" : "GOLD20FEBFUT",
+      "instrumentName" : "FUTCOM",
+      "quantityInLots" : "9304",
+      "exchange" : "MFO"
+     }, {
+         "tradingSymbol" : "GOLDM20FEBFUT",
+         "instrumentName" : "FUTCOM",
+         "quantityInLots" : "15258",
+         "exchange" : "MFO"
+     }, {
+         "tradingSymbol" : "GOLD20APRFUT",
+         "instrumentName" : "FUTCOM",
+         "quantityInLots" : "1062",
+         "exchange" : "MFO"
+     }, {
+         "tradingSymbol" : "GOLD20JAN39500PE",
+         "instrumentName" : "OPTFUT",
+         "quantityInLots" : "225",
+         "exchange" : "MFO"
+     }, {
+         "tradingSymbol" : "GOLDM20MARFUT",
+         "instrumentName" : "FUTCOM",
+         "quantityInLots" : "1650",
+         "exchange" : "MFO"
+     }, {
+         "tradingSymbol" : "GOLDPETAL20APRFUT",
+         "instrumentName" : "FUTCOM",
+         "quantityInLots" : "0",
+         "exchange" : "MFO"
+     } ]
+    }
+
+ 
+### Example output of error condition
+
+    {
+      "serverTime" : "29/05/20 12:04:58",
+      "msgId" : "c6173a9f-b29a-404b-bb9d-a536e9c41f12",
+      "status" : "Failure",
+      "statusMessage" : "No Records Found please search a valid key with valid exchange"
     }
