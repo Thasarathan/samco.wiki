@@ -396,3 +396,72 @@
       "orderStatus" : "Failure",
       "statusMessage" : "Not able to retrieve status of order 20052900000005-No Data"
     }
+
+
+## Modify Order - Method - PUT
+
+   User would be able to modify some attributes of an order as long as it is with open/pending status in system. For modification order identifier is mandatory. With order identifier you need to send the optional parameter(s) which needs to be modified. In case the optional parameters aren't sent, the default will be considered from the original order. Modifiable attributes include quantity, Order Type (L,MKT, SL,SL-M). This API cannot be used for modifying attributes of an executed/rejected/cancelled order. Only the attribute that needs to be modified should be sent in the request alongwith the Order Identifier.
+
+        
+### Parameters:
+
+    sessionToken, orderNumber, quantity, orderType etc...
+    
+### Sample code:
+
+    ModifyOrderRequest modifyOrderRequest = new ModifyOrderRequest();
+    modifyOrderRequest.setSessionToken("7d7f4df6f88a42a75eef5db5009e2d51");
+    modifyOrderRequest.setOrderNumber("200529000000059");
+    modifyOrderRequest.setQuantity("20");
+    OrderResponse modifyOrder = httpConnection.modifyOrder(modifyOrderRequest);
+
+    ObjectMapper objectMapper = new ObjectMapper();
+    String prettyJsonString = objectMapper.writerWithDefaultPrettyPrinter().writeValueAsString(modifyOrder);
+    System.out.println("modify order res --->>>  " + prettyJsonString);
+
+    
+### Example request:
+    
+    https://api.stocknote.com/order/modifyOrder/200529000000059
+    
+### Response:  
+
+### Example output of successful
+
+    {
+      "serverTime" : "29/05/20 14:12:42",
+      "msgId" : "773d0380-6f07-4269-93e5-a6d4b2b8c5d3",
+      "orderNumber" : "200529000000059",
+      "status" : "Success",
+      "statusMessage" : "Order 200529000000059 modified successfully",
+      "exchangeOrderStatus" : "PENDING",
+      "orderDetails" : {
+        "pendingQuantity" : "20",
+        "avgExecutionPrice" : "0.00",
+        "orderPlacedBy" : "DA35672",
+        "tradingSymbol" : "RELIANCE",
+        "triggerPrice" : "0.00",
+        "exchange" : "BSE",
+        "totalQuantity" : "20",
+        "transactionType" : "BUY",
+        "productType" : "MIS",
+        "orderType" : "L",
+        "quantity" : "20",
+        "filledQuantity" : "0",
+        "orderPrice" : "1600.0",
+        "filledPrice" : "0.00",
+        "exchangeOrderNo" : "1590728958294000024",
+        "orderValidity" : "DAY",
+        "orderTime" : "29/05/2020 14:12:39"
+       }
+    }
+ 
+### Example output of error condition
+
+    {
+      "serverTime" : "29/05/20 14:14:43",
+      "msgId" : "7248b48c-827b-4f58-8c42-8142fbc386a9",
+      "orderNumber" : "20052900000005",
+      "status" : "Failure",
+      "statusMessage" : "Not able to retrieve details of order 20052900000005"
+    }
