@@ -512,3 +512,60 @@
       "status" : "Failure",
       "statusMessage" : "Please Enter a Valid OrderNUmber"
     }
+
+
+## User Limits - Method - GET
+
+   Gets the user cash balances, available margin for trading in equity and commodity segments.
+
+        
+### Parameters:
+
+    sessionToken
+    
+### Sample code:
+
+    UserRequest userLimitRequest = new UserRequest("772632af5f32564329718608bc8b507");
+    UserLimitResponse userLimitResponse = httpConnection.getUserLimits(userLimitRequest);
+
+    ObjectMapper objectMapper = new ObjectMapper();
+    String prettyJsonString = objectMapper.writerWithDefaultPrettyPrinter()
+			.writeValueAsString(userLimitResponse);
+    System.out.println("user limit res --->>>  " + prettyJsonString);
+
+    
+### Example request:
+    
+    https://api.stocknote.com/limit/getLimits
+    
+### Response:  
+
+### Example output of successful
+
+    {
+      "serverTime" : "29/05/20 15:34:05",
+      "msgId" : "7792c01b-618d-46b5-86d2-1a1c647c72d0",
+      "equityLimit" : {
+        "grossAvailableMargin" : "50000000000",
+        "payInToday" : "0",
+        "notionalCash" : "0",
+        "marginUsed" : "92",
+        "netAvailableMargin" : "49999999908"
+      },
+      "commodityLimit" : {
+        "grossAvailableMargin" : "0",
+        "payInToday" : "0",
+        "notionalCash" : "0",
+        "marginUsed" : "0",
+        "netAvailableMargin" : "0"
+      }
+    }
+
+ 
+### Example output of error condition
+
+    {
+      "serverTime" : "29/05/20 15:34:42",
+      "status" : "Failure",
+      "statusMessage" : "Session Expired. Please login again."
+    }
