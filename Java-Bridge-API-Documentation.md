@@ -465,3 +465,50 @@
       "status" : "Failure",
       "statusMessage" : "Not able to retrieve details of order 20052900000005"
     }
+
+
+## Cancel Order - Method - DELETE
+
+   An order which is open or pending in system can be cancelled. In other words, cancellation cannot be initiated for already Executed, Rejected orders.This is for CNC, MIS and NRML Orders.
+
+        
+### Parameters:
+
+    sessionToken, orderNumber
+    
+### Sample code:
+
+    CancelOrderRequest cancelOrderRequest = new CancelOrderRequest();
+    cancelOrderRequest.setSessionToken("7d7f4df6f88a42a75eef5db5009e2d51");
+    cancelOrderRequest.setOrderNumber("200529000000059");
+    CancelOrderResponse cancelOrder = httpConnection.cancelOrder(cancelOrderRequest);
+
+    ObjectMapper objectMapper = new ObjectMapper();
+    String prettyJsonString = objectMapper.writerWithDefaultPrettyPrinter().writeValueAsString(cancelOrder);
+    System.out.println("cancel order res --->>>  " + prettyJsonString);
+
+    
+### Example request:
+    
+    https://api.stocknote.com/order/cancelOrder?orderNumber=200529000000059
+    
+### Response:  
+
+### Example output of successful
+
+    {
+      "serverTime" : "29/05/20 14:50:36",
+      "msgId" : "25d6d99b-3224-4a77-b129-a5d0bd38349b",
+      "status" : "Success",
+      "orderNumber" : "200529000000059",
+      "statusMessage" : "Order cancelled successfully"
+    }
+
+ 
+### Example output of error condition
+
+    {
+      "serverTime" : "29/05/20 14:52:17",
+      "status" : "Failure",
+      "statusMessage" : "Please Enter a Valid OrderNUmber"
+    }
