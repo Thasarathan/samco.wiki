@@ -767,3 +767,73 @@
       "status" : "Failure",
       "statusMessage" : "No Holdings found ! "
     }
+
+
+## User Positions - Method - GET
+
+   Get position details of the user (The details of equity, derivative, commodity, currency borrowed or owned by the user).
+
+        
+### Parameters:
+
+    sessionToken, positionType
+    
+### Sample code:
+
+    PositionRequest positionRequest = new PositionRequest("ab8846fb77cee33c1aa175d5a6dac7ca", "DAY");
+    PositionResponse positionResponse = httpConnection.getPositions(positionRequest);
+
+    ObjectMapper objectMapper = new ObjectMapper();
+    String prettyJsonString = objectMapper.writerWithDefaultPrettyPrinter().writeValueAsString(positionResponse);
+    System.out.println("get position res --->>>  " + prettyJsonString);
+    
+### Example request:
+    
+    https://api.stocknote.com/position/getPositions?positionType=DAY
+    
+### Response:  
+
+### Example output of successful
+
+    {
+      "serverTime" : "29/05/20 16:21:19",
+      "msgId" : "41a9dfda-261e-4a57-bc0a-31429a2a605a",
+      "positionDetails" : [ {
+        "averagePrice" : "-111.25",
+        "exchange" : "NSE",
+        "markToMarketPrice" : "-111.25",
+        "lastTradedPrice" : "1,188.75",
+        "previousClose" : "1445.55",
+        "productCode" : "CO",
+        "tradingSymbol" : "RELIANCE-EQ",
+        "calculatedNetQuantity" : "0.0",
+        "averageBuyPrice" : "1300.00",
+        "averageSellPrice" : "1188.75",
+        "boardLotQuantity" : "1",
+        "boughtPrice" : "1300.00",
+        "buyQuantity" : "1",
+        "carryForwardQuantity" : "0",
+        "carryForwardValue" : "0.00",
+        "multiplier" : "1",
+        "netPositionValue" : "-111.25",
+        "netQuantity" : "0",
+        "netValue" : "-111.25",
+        "positionType" : "DAY",
+        "positionConversions" : [ "CNC", "NRML" ],
+        "soldValue" : "1188.75",
+        "transactionType" : "BUY",
+        "realizedGainAndLoss" : "-111.25",
+        "unrealizedGainAndLoss" : "0.00",
+        "companyName" : "RELIANCE INDUSTRIES LTD"
+      } ]
+    }
+
+ 
+### Example output of error condition
+
+    {
+      "serverTime" : "29/05/20 16:23:11",
+      "msgId" : "d4d547e3-91dd-4519-b853-6039abbacfee",
+      "status" : "Failure",
+      "statusMessage" : "No Positions found ! "
+    }
