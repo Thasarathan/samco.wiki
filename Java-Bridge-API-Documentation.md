@@ -331,3 +331,68 @@
           "Enter a Valid TranasctionType SELL/BUY"
       ]
     }
+
+## Order Status - Method - GET
+
+   Get status of an order placed previously. This API returns all states of the orders,but not limited to open, pending, and partially filled ones.
+
+        
+### Parameters:
+
+    sessionToken, orderNumber
+    
+### Sample code:
+
+    OrderStatusRequest orderStatusRequest = new OrderStatusRequest("eea56055feffe1880e3f09fedf539daa",
+					"200529000000091");
+    OrderStatusResponse orderStatusResponse = httpConnection.getOrderStatus(orderStatusRequest);
+
+    ObjectMapper objectMapper = new ObjectMapper();
+    String prettyJsonString = objectMapper.writerWithDefaultPrettyPrinter()
+ 			.writeValueAsString(orderStatusResponse);
+    System.out.println("order status res --->>>  " + prettyJsonString);
+
+    
+### Example request:
+    
+    https://api.stocknote.com/order/getOrderStatus?orderNumber=200424000000179
+    
+### Response:  
+
+### Example output of successful
+
+    {
+      "serverTime" : "29/05/20 13:31:37",
+      "msgId" : "a92ce76f-5970-44c5-a1b8-1038537b28c6",
+      "orderNumber" : "200529000000059",
+      "orderStatus" : "PENDING",
+      "orderDetails" : {
+        "pendingQuantity" : "2",
+        "avgExecutionPrice" : "0.00",
+        "orderPlacedBy" : "--",
+        "tradingSymbol" : "RELIANCE",
+        "triggerPrice" : "0.00",
+        "exchange" : "BSE",
+        "totalQuantity" : "2",
+        "transactionType" : "BUY",
+        "productType" : "MIS",
+        "orderType" : "L",
+        "quantity" : "2",
+        "filledQuantity" : "0",
+        "orderPrice" : "1600.0",
+        "filledPrice" : "0.00",
+        "exchangeOrderNo" : "1590728958294000024",
+        "orderValidity" : "DAY",
+        "orderTime" : "29/05/2020 12:43:04"
+      }
+    }
+ 
+### Example output of error condition
+
+    {
+      "serverTime" : "29/05/20 13:57:14",
+      "msgId" : "c7f828b6-6050-4f2d-b4d9-04372990d654",
+      "orderNumber" : "20052900000005",
+      "orderStatus" : "Failure",
+      "statusMessage" : "Not able to retrieve status of order 20052900000005-No Data"
+    }
