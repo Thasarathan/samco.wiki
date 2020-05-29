@@ -181,7 +181,7 @@
        ]
     }
 
-## Quote api - Method - GET
+## Equity Search api - Method - GET
 
    This API is used to search equity, derivatives and commodity scrips based on user provided search symbol and exchange name.
 
@@ -255,4 +255,79 @@
       "msgId" : "c6173a9f-b29a-404b-bb9d-a536e9c41f12",
       "status" : "Failure",
       "statusMessage" : "No Records Found please search a valid key with valid exchange"
+    }
+
+## Place Order - Method - POST
+
+   This API allows you to place an equity/derivative order to the exchange i.e the place order request typically registers the order with OMS and when it happens successfully, a success response is returned. Successful placement of an order via the API does not imply its successful execution. To be precise, under normal scenarios, the whole flow of order execution starting with order placement, routing to OMS and transfer to the exchange, order execution, and confirmation from exchange happen real time. But due to various reasons like market hours, exchange related checks etc. This may not happen instantly. So when an order is successfully placed the placeOrder API returns an orderNumber in response, and in scenarios as above the actual order status can be checked separately using the orderStatus API call.This is for Placing CNC, MIS and NRML Orders.
+
+        
+### Parameters:
+
+    sessionToken, exchange, symbol, transactionType, orderType, quantity, disclosedQuantity, orderValidity, productType, afterMarketOrderFlag
+    
+### Sample code:
+
+    OrderRequest orderRequest = new OrderRequest();
+    orderRequest.setSessionToken("a51a7bd8f0e46c304536f4719c872ea7");
+    orderRequest.setSymbolName("RELIANCE");
+    orderRequest.setExchange("BSE");
+    orderRequest.setTransactionType("BUY");
+    orderRequest.setOrderType("MKT");
+    orderRequest.setQuantity("2");
+    orderRequest.setDisclosedQuantity("");
+    orderRequest.setOrderValidity("DAY");
+    orderRequest.setProductType("MIS");
+    orderRequest.setAfterMarketOrderFlag("NO");
+    OrderResponse placeOrder = httpConnection.placeOrder(orderRequest);
+
+    ObjectMapper objectMapper = new ObjectMapper();
+    String prettyJsonString = objectMapper.writerWithDefaultPrettyPrinter().writeValueAsString(placeOrder);
+    System.out.println("place order res --->>>  " + prettyJsonString);
+
+    
+### Example request:
+    
+    https://api.stocknote.com/order/placeOrder
+    
+### Response:  
+
+### Example output of successful
+
+    {
+      "serverTime" : "29/05/20 12:43:06",
+      "msgId" : "f1330206-cb2f-42eb-9925-b7d825c07bdd",
+      "orderNumber" : "200529000000059",
+      "status" : "Success",
+      "statusMessage" : "MIS Order request placed successfully",
+      "exchangeOrderStatus" : "PENDING",
+      "orderDetails" : {
+        "pendingQuantity" : "2",
+        "avgExecutionPrice" : "0.00",
+        "orderPlacedBy" : "--",
+        "tradingSymbol" : "RELIANCE",
+        "triggerPrice" : "0.00",
+        "exchange" : "BSE",
+        "totalQuantity" : "2",
+        "transactionType" : "BUY",
+        "productType" : "MIS",
+        "orderType" : "L",
+        "quantity" : "2",
+        "filledQuantity" : "0",
+        "orderPrice" : "1600.0",
+        "filledPrice" : "0.00",
+        "exchangeOrderNo" : "1590728958294000024",
+        "orderValidity" : "DAY",
+        "orderTime" : "29/05/2020 12:43:04"
+      }
+    }
+
+ 
+### Example output of error condition
+
+    {
+      "serverTime": "29/05/20 12:47:14",
+      "validationErrors": [
+          "Enter a Valid TranasctionType SELL/BUY"
+      ]
     }
