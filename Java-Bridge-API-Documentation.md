@@ -819,7 +819,76 @@
         "netQuantity" : "0",
         "netValue" : "-111.25",
         "positionType" : "DAY",
-        "positionConversions" : [ "CNC", "NRML" ],
+        "po## Index Historical CandleData - Method - GET
+
+   Gets the Index historical candle data such as Open, high, low, close, last traded price and volume within specific dates for a specific index. From date is mandatory. End date is optional and defaults to Today.
+
+        
+### Parameters:
+
+    sessionToken, indexName, fromDate, toDate
+    
+### Sample code:
+
+    IndexCandleDataRequest candleDataRequest = new IndexCandleDataRequest("0a61decf3cb0be39ea82695187e01566",
+					"NIFTY 200", "2015-03-04", "2017-07-05");
+    IndexCandleDataResponse historicalIndexCandleData = httpConnection
+					.getIndexCandleData(candleDataRequest);
+
+    ObjectMapper objectMapper = new ObjectMapper();
+    String prettyJsonString = objectMapper.writerWithDefaultPrettyPrinter()
+			.writeValueAsString(historicalIndexCandleData);
+    System.out.println("index candle data res --->>>  " + prettyJsonString);
+    
+### Example request:
+    
+    https://api.stocknote.com/history/indexCandleData/?indexName=NIFTY 200&fromDate=2015-03-04&toDate=2017-03-05
+    
+### Response:  
+
+### Example output of successful
+
+    {
+      "serverTime" : "31/05/20 20:31:02",
+      "msgId" : "cf232a72-e7d3-42a3-a834-9e8cbd65aa20",
+      "status" : "Success",
+      "statusMessage" : "Index HistoricalCandle data retrieved successfully ",
+      "indexCandleData" : [ {
+        "date" : "2015-03-04",
+        "open" : "4702.2",
+        "high" : "4706.3",
+        "low" : "4594.3",
+        "close" : "4607.4",
+        "ltp" : "4607.4",
+        "volume" : "0"
+      }, {
+        "date" : "2015-03-05",
+        "open" : "4612.65",
+        "high" : "4630.65",
+        "low" : "4576.85",
+        "close" : "4621.7",
+        "ltp" : "4621.7",
+        "volume" : "0"
+      }, {
+        "date" : "2015-03-09",
+        "open" : "4598.15",
+        "high" : "4598.15",
+        "low" : "4527.4",
+        "close" : "4534.15",
+        "ltp" : "4534.15",
+        "volume" : "0"
+      }]
+    }
+
+
+### Example output of error condition
+
+    {
+      "serverTime" : "31/05/20 20:34:40",
+      "msgId" : "faef0108-44e2-43ec-bd6d-cbeeacda3b5f",
+      "status" : "Failure",
+      "statusMessage" : "Please limit the date range for 5 years"
+    }sitionConversions" : [ "CNC", "NRML" ],
         "soldValue" : "1188.75",
         "transactionType" : "BUY",
         "realizedGainAndLoss" : "-111.25",
@@ -898,12 +967,83 @@
     }
 
 
- 
 ### Example output of error condition
 
     {
       "serverTime" : "31/05/20 20:22:23",
       "msgId" : "c1b03f67-be2b-49b8-8e54-f074bed4a8ac",
+      "status" : "Failure",
+      "statusMessage" : "Please limit the date range for 5 years"
+    }
+
+
+## Index Historical CandleData - Method - GET
+
+   Gets the Index historical candle data such as Open, high, low, close, last traded price and volume within specific dates for a specific index. From date is mandatory. End date is optional and defaults to Today.
+
+        
+### Parameters:
+
+    sessionToken, indexName, fromDate, toDate
+    
+### Sample code:
+
+    IndexCandleDataRequest candleDataRequest = new IndexCandleDataRequest("0a61decf3cb0be39ea82695187e01566",
+					"NIFTY 200", "2015-03-04", "2017-07-05");
+    IndexCandleDataResponse historicalIndexCandleData = httpConnection
+					.getIndexCandleData(candleDataRequest);
+
+    ObjectMapper objectMapper = new ObjectMapper();
+    String prettyJsonString = objectMapper.writerWithDefaultPrettyPrinter()
+			.writeValueAsString(historicalIndexCandleData);
+    System.out.println("index candle data res --->>>  " + prettyJsonString);
+    
+### Example request:
+    
+    https://api.stocknote.com/history/indexCandleData/?indexName=NIFTY 200&fromDate=2015-03-04&toDate=2017-03-05
+    
+### Response:  
+
+### Example output of successful
+
+    {
+      "serverTime" : "31/05/20 20:31:02",
+      "msgId" : "cf232a72-e7d3-42a3-a834-9e8cbd65aa20",
+      "status" : "Success",
+      "statusMessage" : "Index HistoricalCandle data retrieved successfully ",
+      "indexCandleData" : [ {
+        "date" : "2015-03-04",
+        "open" : "4702.2",
+        "high" : "4706.3",
+        "low" : "4594.3",
+        "close" : "4607.4",
+        "ltp" : "4607.4",
+        "volume" : "0"
+      }, {
+        "date" : "2015-03-05",
+        "open" : "4612.65",
+        "high" : "4630.65",
+        "low" : "4576.85",
+        "close" : "4621.7",
+        "ltp" : "4621.7",
+        "volume" : "0"
+      }, {
+        "date" : "2015-03-09",
+        "open" : "4598.15",
+        "high" : "4598.15",
+        "low" : "4527.4",
+        "close" : "4534.15",
+        "ltp" : "4534.15",
+        "volume" : "0"
+      }]
+    }
+
+
+### Example output of error condition
+
+    {
+      "serverTime" : "31/05/20 20:34:40",
+      "msgId" : "faef0108-44e2-43ec-bd6d-cbeeacda3b5f",
       "status" : "Failure",
       "statusMessage" : "Please limit the date range for 5 years"
     }
