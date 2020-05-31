@@ -1047,3 +1047,69 @@
       "status" : "Failure",
       "statusMessage" : "Please limit the date range for 5 years"
     }
+
+
+##  Intraday candle data - Method - GET
+
+    Gets the Intraday candle data such as Open, high, low, close and volume within specific time period per min for a specific symbol.
+
+        
+### Parameters:
+
+    sessionToken, exchange, symbol, fromDate, toDate
+    
+### Sample code:
+
+    CandleDataRequest candleRequest = new CandleDataRequest("0a61decf3cb0be39ea82695187e01566", "BSE", "INFY",
+					"2020-04-20", "2020-05-10");
+    IntradayCandleResponse intradayCandleData = httpConnection.getIntradayCandleData(candleRequest);
+
+    ObjectMapper objectMapper = new ObjectMapper();
+    String prettyJsonString = objectMapper.writerWithDefaultPrettyPrinter()
+			.writeValueAsString(intradayCandleData);
+    System.out.println("intraday candle data res --->>>  " + prettyJsonString);
+    
+### Example request:
+    
+    https://api.stocknote.com/intraday/candleData?exchange=BSE&symbolName=INFY&fromDate=2020-04-20&toDate=2020-05-10
+    
+### Response:  
+
+### Example output of successful
+
+    {
+      "serverTime" : "31/05/20 20:46:52",
+      "msgId" : "ff875ecd-5f42-47f6-a81e-37e6920acefc",
+      "intradayCandleData" : [ {
+        "dateTime" : "2020-04-27 11:50:00.0",
+        "open" : "632.3",
+        "high" : "632.3",
+        "low" : "632.3",
+        "close" : "632.3",
+        "volume" : "1"
+      }, {
+        "dateTime" : "2020-04-27 12:28:00.0",
+        "open" : "632.3",
+        "high" : "632.3",
+        "low" : "632.3",
+        "close" : "632.3",
+        "volume" : "0"
+      }, {
+        "dateTime" : "2020-04-27 12:29:00.0",
+        "open" : "632.3",
+        "high" : "632.3",
+        "low" : "632.3",
+        "close" : "632.3",
+        "volume" : "0"
+      }]
+    }
+
+
+### Example output of error condition
+
+    {
+      "serverTime" : "31/05/20 20:47:44",
+      "msgId" : "a6307a3a-69a4-4a5c-9ba2-28b9337b2597",
+      "status" : "Failure",
+      "statusMessage" : "Please limit the date range for 30 days"
+    }
