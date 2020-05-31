@@ -1160,3 +1160,46 @@
       "status" : "Failure",
       "statusMessage" : "Please limit the date range for 30 days"
     }
+
+
+##  User Logout - Method - DELETE
+
+    Logging out user from the application
+
+        
+### Parameters:
+
+    sessionToken
+    
+### Sample code:
+
+    UserRequest userRequest = new UserRequest("33f250dee316939809949e03470b7e0a");
+    LogoutResponse logout = httpConnection.Logout(userRequest);
+
+    ObjectMapper objectMapper = new ObjectMapper();
+    String prettyJsonString = objectMapper.writerWithDefaultPrettyPrinter().writeValueAsString(logout);
+    System.out.println("logout res --->>>  " + prettyJsonString);
+    
+### Example request:
+    
+    https://api.stocknote.com/logout
+    
+### Response:  
+
+### Example output of successful
+
+    {
+      "serverTime" : "31/05/20 21:27:52",
+      "msgId" : "41627994-5c96-411c-b15c-dbda00029269",
+      "status" : "Success",
+      "statusMessage" : "User has successfully logged out"
+    }
+
+
+### Example output of error condition
+
+    {
+      "serverTime" : "31/05/20 21:27:10",
+      "status" : "Failure",
+      "statusMessage" : "Session Expired. Please login again."
+    }
