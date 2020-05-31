@@ -837,3 +837,73 @@
       "status" : "Failure",
       "statusMessage" : "No Positions found ! "
     }
+
+
+## Historical candle data - Method - GET
+
+   Gets the historical candle data such as Open, high, low, close, last traded price and volume within specific dates for a specific symbol. From date is mandatory. End date is optional and defaults to yesterday.
+
+        
+### Parameters:
+
+    sessionToken, exchange, symbol, fromDate, toDate
+    
+### Sample code:
+
+    CandleDataRequest candleRequest = new CandleDataRequest("0a61decf3cb0be39ea82695187e01566", "BSE", "INFY",
+					"2019-01-01", "2020-02-01");
+    HistoricalCandleResponse historicalCandleData = httpConnection.getHistoricalCandleData(candleRequest);
+
+    ObjectMapper objectMapper = new ObjectMapper();
+    String prettyJsonString = objectMapper.writerWithDefaultPrettyPrinter()
+			.writeValueAsString(historicalCandleData);
+    System.out.println("historical candle data res --->>>  " + prettyJsonString);
+    
+### Example request:
+    
+    https://api.stocknote.com/history/candleData?exchange=BSE&symbolName=INFY&fromDate=2019-01-01&toDate=2020-02-01
+    
+### Response:  
+
+### Example output of successful
+
+    {
+      "serverTime" : "31/05/20 20:18:07",
+      "msgId" : "07701e56-fb82-4315-bad0-449da8482549",
+      "historicalCandleData" : [ {
+        "date" : "2019-01-01",
+        "open" : "661.0",
+        "high" : "667.0",
+        "low" : "654.3",
+        "close" : "664.65",
+        "ltp" : "664.65",
+        "volume" : "221951"
+      }, {
+        "date" : "2019-01-02",
+        "open" : "668.0",
+        "high" : "673.7",
+        "low" : "662.45",
+        "close" : "669.3",
+        "ltp" : "669.3",
+        "volume" : "419594"
+      }, {
+        "date" : "2019-01-03",
+        "open" : "670.9",
+        "high" : "677.0",
+        "low" : "663.8",
+        "close" : "667.55",
+        "ltp" : "667.55",
+        "volume" : "355183"
+      }]
+    }
+
+
+ 
+### Example output of error condition
+
+    {
+      "serverTime" : "31/05/20 20:22:23",
+      "msgId" : "c1b03f67-be2b-49b8-8e54-f074bed4a8ac",
+      "status" : "Failure",
+      "statusMessage" : "Please limit the date range for 5 years"
+    }
