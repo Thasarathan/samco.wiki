@@ -1113,3 +1113,50 @@
       "status" : "Failure",
       "statusMessage" : "Please limit the date range for 30 days"
     }
+
+
+##  Index IntraDay candle data - Method - GET
+
+    Gets the Index intraday candle data such as Open, high, low, close and volume within specific time period per min for a specific index.
+
+        
+### Parameters:
+
+    sessionToken, indexName, fromDate, toDate
+    
+### Sample code:
+
+    IndexCandleDataRequest candleDataRequest = new IndexCandleDataRequest("33f250dee316939809949e03470b7e0a",
+					"NIFTY 200", "2020-01-15", "2020-02-10");
+    IndexIntraDayCandleDataResponse indexIntradayCandleData = httpConnection
+					.getIndexIntradayCandleData(candleDataRequest);
+	
+    ObjectMapper objectMapper = new ObjectMapper();
+    String prettyJsonString = objectMapper.writerWithDefaultPrettyPrinter()
+			.writeValueAsString(indexIntradayCandleData);
+    System.out.println("intraDay index candle data res --->>>  " + prettyJsonString);
+    
+### Example request:
+    
+    https://api.stocknote.com/intraday/indexCandleData?indexName=NIFTY 200&fromDate=2020-01-15&toDate=2020-02-10
+    
+### Response:  
+
+### Example output of successful
+
+    {
+      "serverTime" : "31/05/20 21:19:02",
+      "msgId" : "3eefcf7c-594c-4022-83a6-ebda8f0d757a",
+      "status" : "Failure",
+      "statusMessage" : "No Records Found. Please search a valid Index Name and date range"
+    }
+
+
+### Example output of error condition
+
+    {
+      "serverTime" : "31/05/20 20:47:44",
+      "msgId" : "a6307a3a-69a4-4a5c-9ba2-28b9337b2597",
+      "status" : "Failure",
+      "statusMessage" : "Please limit the date range for 30 days"
+    }
