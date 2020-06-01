@@ -740,18 +740,22 @@
 ### Example output of successful
 
     {
-      "serverTime" : "01/06/20 10:13:59",
-      "status" : "Failure",
-      "statusMessage" : "Price value not within Trigger price range"
+      "serverTime" : "01/06/20 16:11:24",
+      "msgId" : "c02e4a34-cb58-4822-8988-3736b22831e5",
+      "status" : "Success",
+      "orderNumber" : "200601000000134",
+      "statusMessage" : "Bracket Order exited successfully"
     }
 
 
 ### Example output of error condition
 
     {
-      "serverTime" : "01/06/20 10:13:59",
+      "serverTime" : "01/06/20 16:10:06",
+      "msgId" : "1b5217d1-cf5c-4f16-97eb-d1e3205ba04b",
       "status" : "Failure",
-      "statusMessage" : "Price value not within Trigger price range"
+      "orderNumber" : "200514000000049",
+      "statusMessage" : "Please enter a Main OrderNumber"
     }
 
 
