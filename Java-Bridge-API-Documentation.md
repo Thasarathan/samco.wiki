@@ -552,11 +552,32 @@
 ### Example output of successful
 
     {
-      "serverTime" : "01/06/20 10:13:59",
-      "status" : "Failure",
-      "statusMessage" : "Price value not within Trigger price range"
+      "serverTime" : "01/06/20 14:36:34",
+      "msgId" : "b0d3192d-824f-4493-90cf-4657e827742e",
+      "orderNumber" : "200601000000129",
+      "status" : "Success",
+      "statusMessage" : "CO Order request placed successfully",
+      "exchangeOrderStatus" : "EXECUTED",
+      "orderDetails" : {
+        "pendingQuantity" : "0",
+        "avgExecutionPrice" : "669.00",
+        "orderPlacedBy" : "--",
+        "tradingSymbol" : "INFY-EQ",
+        "triggerPrice" : "650.00",
+        "exchange" : "NSE",
+        "totalQuantity" : "15",
+        "transactionType" : "BUY",
+        "productType" : "CO",
+        "orderType" : "L",
+        "quantity" : "15",
+        "filledQuantity" : "15",
+        "orderPrice" : "689.05",
+        "filledPrice" : "669.00",
+        "exchangeOrderNo" : "1100000000030191",
+        "orderValidity" : "DAY",
+        "orderTime" : "01/06/2020 14:36:32"
+      }
     }
-
 
 ### Example output of error condition
 
@@ -609,9 +630,31 @@
 ### Example output of successful
 
     {
-      "serverTime" : "01/06/20 10:13:59",
-      "status" : "Failure",
-      "statusMessage" : "Price value not within Trigger price range"
+      "serverTime" : "01/06/20 14:58:38",
+      "msgId" : "de2d8caf-b76d-4a24-bb6c-fa654ed355bb",
+      "orderNumber" : "200601000000133",
+      "status" : "Success",
+      "statusMessage" : "Bracket Order request placed successfully",
+      "exchangeOrderStatus" : "EXECUTED",
+      "orderDetails" : {
+        "pendingQuantity" : "0",
+        "avgExecutionPrice" : "669.00",
+        "orderPlacedBy" : "--",
+        "tradingSymbol" : "INFY-EQ",
+        "triggerPrice" : "0.00",
+        "exchange" : "NSE",
+        "totalQuantity" : "10",
+        "transactionType" : "BUY",
+        "productType" : "BO",
+        "orderType" : "L",
+        "quantity" : "10",
+        "filledQuantity" : "10",
+        "orderPrice" : "669.0",
+        "filledPrice" : "669.00",
+        "exchangeOrderNo" : "1100000000030886",
+        "orderValidity" : "DAY",
+        "orderTime" : "01/06/2020 14:58:36"
+      }
     }
 
 
