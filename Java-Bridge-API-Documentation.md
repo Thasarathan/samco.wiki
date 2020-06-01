@@ -695,18 +695,21 @@
 ### Example output of successful
 
     {
-      "serverTime" : "01/06/20 10:13:59",
-      "status" : "Failure",
-      "statusMessage" : "Price value not within Trigger price range"
+      "serverTime" : "01/06/20 16:06:25",
+      "msgId" : "3b7ed673-9a5b-4014-afdf-158c8490beba",
+      "status" : "Success",
+      "orderNumber" : "200601000000129",
+      "statusMessage" : "Cover Order 200601000000129exited successfully"
     }
 
 
 ### Example output of error condition
 
     {
-      "serverTime" : "01/06/20 10:13:59",
+      "serverTime" : "01/06/20 16:07:55",
+      "msgId" : "483f9022-9a3a-4841-98bf-6d516c32b4d5",
       "status" : "Failure",
-      "statusMessage" : "Price value not within Trigger price range"
+      "statusMessage" : "please enter a Main OrderNumber"
     }
 
 
