@@ -1061,6 +1061,59 @@
         "po
 
 
+
+##  Position Conversion - Method - POST
+
+    Convert an existing position of a margin product to a different margin product type. All or a subset of an existing position quantity can be converted to a different product type.The available margin product types are MARGIN_INTRADAY_SQUAREOFF(MIS), CASHNCARRY(CNC), NORMAL(NRML).
+
+        
+### Parameters:
+
+    sessionToken, exchange, symbol, transactionType, positionType, quantityToConvert, fromProductType, toProductType, netQuantity
+    
+### Sample code:
+
+    PositionConversionRequest conversionRequest = new PositionConversionRequest();
+    conversionRequest.setSessionToken("568a067f0fad56ad3a963643f61beffb");
+    conversionRequest.setSymbolName("TCS");
+    conversionRequest.setExchange("BSE");
+    conversionRequest.setTransactionType("BUY");
+    conversionRequest.setPositionType("DAY");
+    conversionRequest.setQuantityToConvert("2");
+    conversionRequest.setFromProductType("CNC");
+    conversionRequest.setToProductType("NRML");
+    conversionRequest.setNetQuantity("2");
+    PositionConversionResponse convertPosition = httpConnection.convertPosition(conversionRequest);
+
+    ObjectMapper objectMapper = new ObjectMapper();
+    String prettyJsonString = objectMapper.writerWithDefaultPrettyPrinter().writeValueAsString(convertPosition);
+    System.out.println("convert position res --->>>  " + prettyJsonString);
+    
+### Example request:
+    
+    https://api.stocknote.com/position/convertPosition
+    
+### Response:  
+
+### Example output of successful
+
+    {
+      "serverTime" : "01/06/20 10:13:59",
+      "status" : "Failure",
+      "statusMessage" : "Price value not within Trigger price range"
+    }
+
+
+### Example output of error condition
+
+    {
+      "serverTime" : "01/06/20 10:13:59",
+      "status" : "Failure",
+      "statusMessage" : "Price value not within Trigger price range"
+    }
+
+
+
 ## Index Historical CandleData - Method - GET
 
    Gets the Index historical candle data such as Open, high, low, close, last traded price and volume within specific dates for a specific index. From date is mandatory. End date is optional and defaults to Today.
