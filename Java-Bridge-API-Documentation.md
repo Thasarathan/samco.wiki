@@ -624,6 +624,91 @@
     }
 
 
+##  Cancel CO Order - Method - DELETE
+
+    An order which is open or pending in system can be cancelled. In other words, cancellation cannot be initiated for already Executed, Rejected orders. This is for cancelling CO Orders.
+
+        
+### Parameters:
+
+    sessionToken, orderNumber
+    
+### Sample code:
+
+    CancelOrderRequest cancelOrderRequest = new CancelOrderRequest("0dfbe105e978b7ff2daf123338c62da1",
+					"200515000000004");
+    CancelOrderResponse cancelOrderCO = httpConnection.cancelOrderCO(cancelOrderRequest);
+
+    ObjectMapper objectMapper = new ObjectMapper();
+    String prettyJsonString = objectMapper.writerWithDefaultPrettyPrinter().writeValueAsString(cancelOrderCO);
+    System.out.println("Cancel orderCO res --->>>  " + prettyJsonString);
+    
+### Example request:
+    
+    https://api.stocknote.com/order/exitCO?orderNumber=200529000000059
+    
+### Response:  
+
+### Example output of successful
+
+    {
+      "serverTime" : "01/06/20 10:13:59",
+      "status" : "Failure",
+      "statusMessage" : "Price value not within Trigger price range"
+    }
+
+
+### Example output of error condition
+
+    {
+      "serverTime" : "01/06/20 10:13:59",
+      "status" : "Failure",
+      "statusMessage" : "Price value not within Trigger price range"
+    }
+
+
+##  Cancel BO Order - Method - DELETE
+
+    An order which is open or pending in system can be cancelled. In other words, cancellation cannot be initiated for already Executed, Rejected orders. This is for cancelling BO Orders.
+
+        
+### Parameters:
+
+    sessionToken, orderNumber
+    
+### Sample code:
+
+    ExitBORequest cancelOrderRequest = new ExitBORequest("4bbca6d35ad113f98b2a3c93d5ed9543", "200514000000049");
+    ExitBOResponse cancelOrderBO = httpConnection.cancelOrderBO(cancelOrderRequest);
+
+    ObjectMapper objectMapper = new ObjectMapper();
+    String prettyJsonString = objectMapper.writerWithDefaultPrettyPrinter().writeValueAsString(cancelOrderBO);
+    System.out.println("Cancel orderBO res --->>>  " + prettyJsonString);
+    
+### Example request:
+    
+    https://api.stocknote.com/order/exitBO?orderNumber=200514000000049
+    
+### Response:  
+
+### Example output of successful
+
+    {
+      "serverTime" : "01/06/20 10:13:59",
+      "status" : "Failure",
+      "statusMessage" : "Price value not within Trigger price range"
+    }
+
+
+### Example output of error condition
+
+    {
+      "serverTime" : "01/06/20 10:13:59",
+      "status" : "Failure",
+      "statusMessage" : "Price value not within Trigger price range"
+    }
+
+
 ## User Limits - Method - GET
 
    Gets the user cash balances, available margin for trading in equity and commodity segments.
