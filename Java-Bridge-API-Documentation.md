@@ -1141,18 +1141,20 @@
 ### Example output of successful
 
     {
-      "serverTime" : "01/06/20 10:13:59",
-      "status" : "Failure",
-      "statusMessage" : "Price value not within Trigger price range"
+      "serverTime" : "01/06/20 15:06:42",
+      "msgId" : "ba32c75f-ee4b-4af6-a580-f17ad36fefd4",
+      "status" : "Success",
+      "statusMsg" : "Position Conversion from MIS to CNC successful"
     }
 
 
 ### Example output of error condition
 
     {
-      "serverTime" : "01/06/20 10:13:59",
+      "serverTime" : "01/06/20 15:08:47",
+      "msgId" : "c0dd09cd-bb73-4d0a-b8c6-9d02c5d3d9c7",
       "status" : "Failure",
-      "statusMessage" : "Price value not within Trigger price range"
+      "statusMsg" : "Position Conversion  not successful - Error Msg - Error:RMS:Bad Input"
     }
 
 
