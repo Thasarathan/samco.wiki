@@ -709,6 +709,50 @@
     }
 
 
+##  TriggerOrders - Method - GET
+
+    This API allows you to get the trigger order numbers in case of BO and CO orders so that their attribute values can be modified for BO orders, it will give the order identifiers. For Stop loss leg and target leg. Similarly for CO orders, it will return order identifier of stop loss leg only. Using the order identifier, the user would be able to modify the order attributes using the modifyOrder API. Refer modifyOrder API documentation for the parameters details.
+
+        
+### Parameters:
+
+    sessionToken, orderNumber
+    
+### Sample code:
+
+    TriggerOrderRequest triggerOrderRequest = new TriggerOrderRequest("4bbca6d35ad113f98b2a3c93d5ed9543",
+					"200514000000041");
+    TriggerOrdersResponse triggerOrdersResponse = httpConnection.getTriggerOrderNumbers(triggerOrderRequest);
+
+    ObjectMapper objectMapper = new ObjectMapper();
+    String prettyJsonString = objectMapper.writerWithDefaultPrettyPrinter()
+			.writeValueAsString(triggerOrdersResponse);
+    System.out.println("trigger order res --->>>  " + prettyJsonString);
+    
+### Example request:
+    
+    https://api.stocknote.com/order/getTriggerOrders?orderNumber=200514000000041
+    
+### Response:  
+
+### Example output of successful
+
+    {
+      "serverTime" : "01/06/20 10:13:59",
+      "status" : "Failure",
+      "statusMessage" : "Price value not within Trigger price range"
+    }
+
+
+### Example output of error condition
+
+    {
+      "serverTime" : "01/06/20 10:13:59",
+      "status" : "Failure",
+      "statusMessage" : "Price value not within Trigger price range"
+    }
+
+
 ## User Limits - Method - GET
 
    Gets the user cash balances, available margin for trading in equity and commodity segments.
