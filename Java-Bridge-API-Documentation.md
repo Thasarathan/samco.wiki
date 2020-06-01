@@ -781,18 +781,33 @@
 ### Example output of successful
 
     {
-      "serverTime" : "01/06/20 10:13:59",
-      "status" : "Failure",
-      "statusMessage" : "Price value not within Trigger price range"
+      "serverTime" : "01/06/20 14:06:46",
+      "msgId" : "2172fc5c-a72b-4c79-bb43-398bebf85af4",
+      "status" : "Success",
+      "statusMessage" : "SubOrder details retrieved successfully.",
+      "triggerOrders" : [ {
+        "targetOrderNo" : "200601000000027",
+        "orderStatus" : "Open",
+        "orderPrice" : "760.10",
+        "triggerPrice" : "0.00",
+        "mainOrderNo" : "200601000000026"
+      }, {
+        "stopLossOrderNo" : "200601000000028",
+        "orderStatus" : "Cancelled",
+        "orderPrice" : "650.00",
+        "triggerPrice" : "650.00",
+        "mainOrderNo" : "200601000000026"
+      } ]
     }
 
 
 ### Example output of error condition
 
     {
-      "serverTime" : "01/06/20 10:13:59",
+      "serverTime" : "01/06/20 15:20:33",
+      "msgId" : "db7cc81b-6c49-4d05-8651-2848ec645fcd",
       "status" : "Failure",
-      "statusMessage" : "Price value not within Trigger price range"
+      "statusMessage" : "No Trigger Orders Available. Main Order is in Open/Pending status."
     }
 
 
