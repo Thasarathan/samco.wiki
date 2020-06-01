@@ -1058,7 +1058,10 @@
         "netQuantity" : "0",
         "netValue" : "-111.25",
         "positionType" : "DAY",
-        "po## Index Historical CandleData - Method - GET
+        "po
+
+
+## Index Historical CandleData - Method - GET
 
    Gets the Index historical candle data such as Open, high, low, close, last traded price and volume within specific dates for a specific index. From date is mandatory. End date is optional and defaults to Today.
 
