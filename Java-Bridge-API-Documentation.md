@@ -142,33 +142,6 @@
               "price": "150.75"
           }
       ],
-      "bestAsks": [
-          {
-              "number": "1",
-              "quantity": "3633",
-              "price": "151.00"
-          },
-          {
-              "number": "2",
-              "quantity": "2837",
-              "price": "151.05"
-          },
-          {
-              "number": "3",
-              "quantity": "8477",
-              "price": "151.10"
-          }, 
-          {
-              "number": "4",
-              "quantity": "6745",
-              "price": "151.15"
-          },
-          {
-              "number": "5",
-              "quantity": "11179",
-              "price": "151.20"
-          }
-      ],
       "listingId": "3045_NSE"
       }
  
@@ -223,16 +196,6 @@
          "tradingSymbol" : "GOLDM20FEBFUT",
          "instrumentName" : "FUTCOM",
          "quantityInLots" : "15258",
-         "exchange" : "MFO"
-     }, {
-         "tradingSymbol" : "GOLD20APRFUT",
-         "instrumentName" : "FUTCOM",
-         "quantityInLots" : "1062",
-         "exchange" : "MFO"
-     }, {
-         "tradingSymbol" : "GOLD20JAN39500PE",
-         "instrumentName" : "OPTFUT",
-         "quantityInLots" : "225",
          "exchange" : "MFO"
      }, {
          "tradingSymbol" : "GOLDM20MARFUT",
@@ -815,6 +778,68 @@
       "msgId" : "db7cc81b-6c49-4d05-8651-2848ec645fcd",
       "status" : "Failure",
       "statusMessage" : "No Trigger Orders Available. Main Order is in Open/Pending status."
+    }
+
+
+##  OptionChain - Method - GET
+
+#   Neet to write 
+
+        
+### Parameters:
+
+    sessionToken, exchange, symbol, expiryDate, strikePrice, optionType
+    option fields - expiryDate, strikePrice, optionType
+    
+### Sample code:
+
+    OptionChainRequest optionChainRequest = new OptionChainRequest("6f91254de530b404620697794c91c1f9", "NSE",
+					"INFY", "2020-06-25", "950", "CE");
+    OptionChainResponse optionChainDetails = httpConnection.getOptionChainDetails(optionChainRequest);
+
+    ObjectMapper objectMapper = new ObjectMapper();
+    String prettyJsonString = objectMapper.writerWithDefaultPrettyPrinter()
+			.writeValueAsString(optionChainDetails);
+    System.out.println("option chain res  ----->>>  :  " + prettyJsonString);
+    
+### Example request:
+    
+    https://api.stocknote.com/option/optionChain?exchange=NSE&searchSymbolName=INFY&expiryDate=2020-06-25&strikePrice=950&optionType=CE
+    
+### Response:  
+
+### Example output of successful
+
+    {
+      "serverTime" : "01/06/20 18:49:55",
+      "msgId" : "5e1e2e47-6565-457e-9d10-4e2b7d09d15b",
+      "status" : "Success",
+      "statusMessage" : "OptionChain details retrived successfully. ",
+      "optionChainDetails" : [ {
+        "tradingSymbol" : "INFY20JUN950CE",
+        "exchange" : "NFO",
+        "symbol" : "74352_NFO",
+        "strikePrice" : "950.00",
+        "expiryDate" : "2020-06-25",
+        "instrument" : "OPTSTK",
+        "optionType" : "CE",
+        "underLyingSymbol" : "INFY",
+        "spotPrice" : "699.55",
+        "lastTradedPrice" : "0.00",
+        "openInterest" : "0",
+        "openInterestChange" : "0",
+        "volume" : "0"
+      } ]
+    }
+
+
+### Example output of error condition
+
+    {
+      "serverTime" : "01/06/20 18:50:22",
+      "msgId" : "eb3b4501-02c0-454d-89d9-07c9666a2759",
+      "status" : "Failure",
+      "statusMessage" : "Please provide a valid Strike Price."
     }
 
 
