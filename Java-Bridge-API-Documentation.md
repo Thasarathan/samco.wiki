@@ -1078,31 +1078,47 @@
 ### Example output of successful
 
     {
-      "serverTime" : "29/05/20 16:21:19",
-      "msgId" : "41a9dfda-261e-4a57-bc0a-31429a2a605a",
+      "serverTime" : "01/06/20 15:13:06",
+      "msgId" : "9e143fb4-f9cb-4ea7-bd6d-bad6008816db",
       "positionDetails" : [ {
-        "averagePrice" : "-111.25",
+        "averagePrice" : "669.00",
         "exchange" : "NSE",
-        "markToMarketPrice" : "-111.25",
-        "lastTradedPrice" : "1,188.75",
-        "previousClose" : "1445.55",
-        "productCode" : "CO",
-        "tradingSymbol" : "RELIANCE-EQ",
-        "calculatedNetQuantity" : "0.0",
-        "averageBuyPrice" : "1300.00",
-        "averageSellPrice" : "1188.75",
+        "markToMarketPrice" : "0.00",
+        "lastTradedPrice" : "669.00",
+        "previousClose" : "705.45",
+        "productCode" : "BO",
+        "tradingSymbol" : "INFY-EQ",
+        "calculatedNetQuantity" : "10.0",
+        "averageBuyPrice" : "669.00",
+        "averageSellPrice" : "0.00",
         "boardLotQuantity" : "1",
-        "boughtPrice" : "1300.00",
-        "buyQuantity" : "1",
+        "boughtPrice" : "6690.00",
+        "buyQuantity" : "10",
         "carryForwardQuantity" : "0",
         "carryForwardValue" : "0.00",
         "multiplier" : "1",
-        "netPositionValue" : "-111.25",
-        "netQuantity" : "0",
-        "netValue" : "-111.25",
+        "netPositionValue" : "-6690.00",
+        "netQuantity" : "10",
+        "netValue" : "-6690.00",
         "positionType" : "DAY",
-        "po
+        "positionConversions" : [ "CNC", "NRML" ],
+        "soldValue" : "0.00",
+        "transactionType" : "BUY",
+        "realizedGainAndLoss" : "0.00",
+        "unrealizedGainAndLoss" : "0.00",
+        "companyName" : "INFOSYS LIMITED"
+      }]
+    }
 
+
+### Example output of error condition
+
+    {
+      "serverTime" : "01/06/20 15:15:52",
+      "msgId" : "0ca6e725-bf03-412a-933c-3125645ee3be",
+      "status" : "Failure",
+      "statusMessage" : "No Positions found ! "
+    }
 
 
 ##  Position Conversion - Method - POST
