@@ -514,6 +514,59 @@
     }
 
 
+##  Place CO Order - Method - POST
+
+    This API allows you to place an equity/derivative order to the exchange i.e the place order request typically registers the order with OMS and when it happens successfully, a success response is returned. Successful placement of an order via the API does not imply its successful execution. To be precise, under normal scenarios, the whole flow of order execution starting with order placement, routing to OMS and transfer to the exchange, order execution, and confirmation from exchange happen real time. But due to various reasons like market hours, exchange related checks etc. This may not happen instantly. So when an order is successfully placed the placeOrder API returns an orderNumber in response, and in scenarios as above the actual order status can be checked separately using the orderStatus API call. This is for Placing CO Orders.
+
+        
+### Parameters:
+
+    sessionToken, exchange, symbolName, transactionType, orderType, quantity, disclosedQuantity, orderValidity, productType, afterMarketOrderFlag, triggerPrice
+    
+### Sample code:
+
+    OrderRequestCO orderRequest = new OrderRequestCO();
+    orderRequest.setSessionToken("f13cf6b862191d4e7b99c49bc775a78e");
+    orderRequest.setSymbolName("RELIANCE");
+    orderRequest.setExchange("BSE");
+    orderRequest.setTransactionType("BUY");
+    orderRequest.setOrderType("MK");
+    orderRequest.setQuantity("15");
+    orderRequest.setDisclosedQuantity("");
+    orderRequest.setOrderValidity("DAY");
+    orderRequest.setProductType("CO");
+    orderRequest.setAfterMarketOrderFlag("YES");
+    orderRequest.setTriggerPrice("600");
+    OrderResponse placeOrder = httpConnection.placeOrder(orderRequest);
+
+    ObjectMapper objectMapper = new ObjectMapper();
+    String prettyJsonString = objectMapper.writerWithDefaultPrettyPrinter().writeValueAsString(placeOrder);
+    System.out.println("place orderCO res --->>>  " + prettyJsonString);
+    
+### Example request:
+    
+    https://api.stocknote.com/order/placeOrderCO
+    
+### Response:  
+
+### Example output of successful
+
+    {
+      "serverTime" : "01/06/20 10:13:59",
+      "status" : "Failure",
+      "statusMessage" : "Price value not within Trigger price range"
+    }
+
+
+### Example output of error condition
+
+    {
+      "serverTime" : "01/06/20 10:13:59",
+      "status" : "Failure",
+      "statusMessage" : "Price value not within Trigger price range"
+    }
+
+
 ## User Limits - Method - GET
 
    Gets the user cash balances, available margin for trading in equity and commodity segments.
