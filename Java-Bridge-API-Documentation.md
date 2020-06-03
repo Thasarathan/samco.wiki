@@ -2,7 +2,7 @@
 
 ##  Login Api - Method - POST
 
-    The Java Bridge allow the user authentication using the Login API. A valid StockNote Trading Account and subscription to StockNote API Services is a pre-requisite for successful authentication.
+   The Java Bridge allow the user authentication using the Login API. A valid StockNote Trading Account and subscription to StockNote API Services is a pre-requisite for successful authentication.
 
 ### Parameters:
 
@@ -62,9 +62,9 @@
 
 ##  Quote api - Method - GET
 
-    Get market depth details for a specific equity scrip including but not limited to values like last trade price, previous close price, change value, change percentage, bids/asks, upper and lower circuit limits etc. This helps user with market picture of an equity scrip using which he will be able to place an order.
+   Get market depth details for a specific equity scrip including but not limited to values like last trade price, previous close price, change value, change percentage, bids/asks, upper and lower circuit limits etc. This helps user with market picture of an equity scrip using which he will be able to place an order.
 
-    To access quote api we have to pass these input's 1. session 2. exchange 3. symbol and it will return QuoteResponse
+   To access quote api we have to pass these input's 1. session 2. exchange 3. symbol and it will return QuoteResponse
         
 ### Parameters:
 
@@ -156,9 +156,9 @@
 
 ##  Equity Search api - Method - GET
 
-    This API is used to search equity, derivatives and commodity scrips based on user provided search symbol and exchange name.
+   This API is used to search equity, derivatives and commodity scrips based on user provided search symbol and exchange name.
 
-    To access Equity Search api we have to pass these input's 1. session 2. exchange 3. symbol and it will return EquitySearchResponse
+   To access Equity Search api we have to pass these input's 1. session 2. exchange 3. symbol and it will return EquitySearchResponse
 
 ### Parameters:
 
