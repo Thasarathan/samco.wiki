@@ -10,12 +10,12 @@
     
 ### Sample code:
 
-   LoginRequest loginRequest = new LoginRequest("userId", "password", "yob");
-   LoginResponse loginResponse = httpConnection.getLoginSession(loginRequest);
+    LoginRequest loginRequest = new LoginRequest("userId", "password", "yob");
+    LoginResponse loginResponse = httpConnection.getLoginSession(loginRequest);
     
-   ObjectMapper objectMapper = new ObjectMapper();
-   String prettyJsonString = objectMapper.writerWithDefaultPrettyPrinter().writeValueAsString(loginResponse);
-   System.out.println("login session ----->>> " + prettyJsonString);
+    ObjectMapper objectMapper = new ObjectMapper();
+    String prettyJsonString = objectMapper.writerWithDefaultPrettyPrinter().writeValueAsString(loginResponse);
+    System.out.println("login session ----->>> " + prettyJsonString);
 
 ### Example request:
 
