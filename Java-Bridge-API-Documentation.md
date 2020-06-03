@@ -222,7 +222,7 @@
 
 ##  Place Order - Method - POST
 
-    This API allows you to place an equity/derivative order to the exchange i.e the place order request typically registers the order with OMS and when it happens successfully, a success response is returned. Successful placement of an order via the API does not imply its successful execution. To be precise, under normal scenarios, the whole flow of order execution starting with order placement, routing to OMS and transfer to the exchange, order execution, and confirmation from exchange happen real time. But due to various reasons like market hours, exchange related checks etc. This may not happen instantly. So when an order is successfully placed the placeOrder API returns an orderNumber in response, and in scenarios as above the actual order status can be checked separately using the orderStatus API call.This is for Placing CNC, MIS and NRML Orders.
+   This API allows you to place an equity/derivative order to the exchange i.e the place order request typically registers the order with OMS and when it happens successfully, a success response is returned. Successful placement of an order via the API does not imply its successful execution. To be precise, under normal scenarios, the whole flow of order execution starting with order placement, routing to OMS and transfer to the exchange, order execution, and confirmation from exchange happen real time. But due to various reasons like market hours, exchange related checks etc. This may not happen instantly. So when an order is successfully placed the placeOrder API returns an orderNumber in response, and in scenarios as above the actual order status can be checked separately using the orderStatus API call.This is for Placing CNC, MIS and NRML Orders.
 
         
 ### Parameters:
@@ -297,7 +297,7 @@
 
 ##  Order Status - Method - GET
 
-    Get status of an order placed previously. This API returns all states of the orders,but not limited to open, pending, and partially filled ones.
+   Get status of an order placed previously. This API returns all states of the orders,but not limited to open, pending, and partially filled ones.
 
         
 ### Parameters:
@@ -363,7 +363,7 @@
 
 ##  Modify Order - Method - PUT
 
-    User would be able to modify some attributes of an order as long as it is with open/pending status in system. For modification order identifier is mandatory. With order identifier you need to send the optional parameter(s) which needs to be modified. In case the optional parameters aren't sent, the default will be considered from the original order. Modifiable attributes include quantity, Order Type (L,MKT, SL,SL-M). This API cannot be used for modifying attributes of an executed/rejected/cancelled order. Only the attribute that needs to be modified should be sent in the request alongwith the Order Identifier.
+   User would be able to modify some attributes of an order as long as it is with open/pending status in system. For modification order identifier is mandatory. With order identifier you need to send the optional parameter(s) which needs to be modified. In case the optional parameters aren't sent, the default will be considered from the original order. Modifiable attributes include quantity, Order Type (L,MKT, SL,SL-M). This API cannot be used for modifying attributes of an executed/rejected/cancelled order. Only the attribute that needs to be modified should be sent in the request alongwith the Order Identifier.
 
         
 ### Parameters:
@@ -432,7 +432,7 @@
 
 ##  Cancel Order - Method - DELETE
 
-    An order which is open or pending in system can be cancelled. In other words, cancellation cannot be initiated for already Executed, Rejected orders.This is for CNC, MIS and NRML Orders.
+   An order which is open or pending in system can be cancelled. In other words, cancellation cannot be initiated for already Executed, Rejected orders.This is for CNC, MIS and NRML Orders.
 
         
 ### Parameters:
@@ -479,7 +479,7 @@
 
 ##  Place CO Order - Method - POST
 
-    This API allows you to place an equity/derivative order to the exchange i.e the place order request typically registers the order with OMS and when it happens successfully, a success response is returned. Successful placement of an order via the API does not imply its successful execution. To be precise, under normal scenarios, the whole flow of order execution starting with order placement, routing to OMS and transfer to the exchange, order execution, and confirmation from exchange happen real time. But due to various reasons like market hours, exchange related checks etc. This may not happen instantly. So when an order is successfully placed the placeOrder API returns an orderNumber in response, and in scenarios as above the actual order status can be checked separately using the orderStatus API call. This is for Placing CO Orders.
+   This API allows you to place an equity/derivative order to the exchange i.e the place order request typically registers the order with OMS and when it happens successfully, a success response is returned. Successful placement of an order via the API does not imply its successful execution. To be precise, under normal scenarios, the whole flow of order execution starting with order placement, routing to OMS and transfer to the exchange, order execution, and confirmation from exchange happen real time. But due to various reasons like market hours, exchange related checks etc. This may not happen instantly. So when an order is successfully placed the placeOrder API returns an orderNumber in response, and in scenarios as above the actual order status can be checked separately using the orderStatus API call. This is for Placing CO Orders.
 
         
 ### Parameters:
@@ -553,7 +553,7 @@
 
 ##  Place BO Order - Method - POST
 
-    This API allows you to place an equity/derivative order to the exchange i.e the place order request typically registers the order with OMS and when it happens successfully, a success response is returned. Successful placement of an order via the API does not imply its successful execution. To be precise, under normal scenarios, the whole flow of order execution starting with order placement, routing to OMS and transfer to the exchange, order execution, and confirmation from exchange happen real time. But due to various reasons like market hours, exchange related checks etc. This may not happen instantly. So when an order is successfully placed the placeOrder API returns an orderNumber in response, and in scenarios as above the actual order status can be checked separately using the orderStatus API call. This is for Placing BO Orders.
+   This API allows you to place an equity/derivative order to the exchange i.e the place order request typically registers the order with OMS and when it happens successfully, a success response is returned. Successful placement of an order via the API does not imply its successful execution. To be precise, under normal scenarios, the whole flow of order execution starting with order placement, routing to OMS and transfer to the exchange, order execution, and confirmation from exchange happen real time. But due to various reasons like market hours, exchange related checks etc. This may not happen instantly. So when an order is successfully placed the placeOrder API returns an orderNumber in response, and in scenarios as above the actual order status can be checked separately using the orderStatus API call. This is for Placing BO Orders.
 
         
 ### Parameters:
@@ -632,7 +632,7 @@
 
 ##  Cancel CO Order - Method - DELETE
 
-    An order which is open or pending in system can be cancelled. In other words, cancellation cannot be initiated for already Executed, Rejected orders. This is for cancelling CO Orders.
+   An order which is open or pending in system can be cancelled. In other words, cancellation cannot be initiated for already Executed, Rejected orders. This is for cancelling CO Orders.
 
         
 ### Parameters:
@@ -678,7 +678,7 @@
 
 ##  Cancel BO Order - Method - DELETE
 
-    An order which is open or pending in system can be cancelled. In other words, cancellation cannot be initiated for already Executed, Rejected orders. This is for cancelling BO Orders.
+   An order which is open or pending in system can be cancelled. In other words, cancellation cannot be initiated for already Executed, Rejected orders. This is for cancelling BO Orders.
 
         
 ### Parameters:
@@ -724,7 +724,7 @@
 
 ##  TriggerOrders - Method - GET
 
-    This API allows you to get the trigger order numbers in case of BO and CO orders so that their attribute values can be modified for BO orders, it will give the order identifiers. For Stop loss leg and target leg. Similarly for CO orders, it will return order identifier of stop loss leg only. Using the order identifier, the user would be able to modify the order attributes using the modifyOrder API. Refer modifyOrder API documentation for the parameters details.
+   This API allows you to get the trigger order numbers in case of BO and CO orders so that their attribute values can be modified for BO orders, it will give the order identifiers. For Stop loss leg and target leg. Similarly for CO orders, it will return order identifier of stop loss leg only. Using the order identifier, the user would be able to modify the order attributes using the modifyOrder API. Refer modifyOrder API documentation for the parameters details.
 
         
 ### Parameters:
@@ -845,7 +845,7 @@
 
 ##  User Limits - Method - GET
 
-    Gets the user cash balances, available margin for trading in equity and commodity segments.
+   Gets the user cash balances, available margin for trading in equity and commodity segments.
 
         
 ### Parameters:
@@ -902,7 +902,7 @@
 
 ##  Orderbook - Method - GET
 
-    Orderbook retrieves and displays details of all orders placed by the user on a specific day. This API returns all states of the orders, namely, open, pending, rejected and executed ones.
+   Orderbook retrieves and displays details of all orders placed by the user on a specific day. This API returns all states of the orders, namely, open, pending, rejected and executed ones.
 
         
 ### Parameters:
@@ -977,7 +977,7 @@
 
 ##  Trade Book - Method - GET
 
-    Details of all successfully executed orders placed by the user.
+   Details of all successfully executed orders placed by the user.
 
         
 ### Parameters:
@@ -1052,7 +1052,7 @@
 
 ##  User Holdings - Method - GET
 
-    Get the details of the Stocks which client is holding. Here, you will be able to get the Client holdings which are bought under ‘CNC’ product type and are not sold yet.
+   Get the details of the Stocks which client is holding. Here, you will be able to get the Client holdings which are bought under ‘CNC’ product type and are not sold yet.
 
         
 ### Parameters:
@@ -1098,7 +1098,7 @@
 
 ##  User Positions - Method - GET
 
-    Get position details of the user (The details of equity, derivative, commodity, currency borrowed or owned by the user).
+   Get position details of the user (The details of equity, derivative, commodity, currency borrowed or owned by the user).
 
         
 ### Parameters:
@@ -1168,7 +1168,7 @@
 
 ##  Position Conversion - Method - POST
 
-    Convert an existing position of a margin product to a different margin product type. All or a subset of an existing position quantity can be converted to a different product type.The available margin product types are MARGIN_INTRADAY_SQUAREOFF(MIS), CASHNCARRY(CNC), NORMAL(NRML).
+   Convert an existing position of a margin product to a different margin product type. All or a subset of an existing position quantity can be converted to a different product type.The available margin product types are MARGIN_INTRADAY_SQUAREOFF(MIS), CASHNCARRY(CNC), NORMAL(NRML).
 
         
 ### Parameters:
@@ -1221,7 +1221,7 @@
 
 ##  Historical candle data - Method - GET
 
-    Gets the historical candle data such as Open, high, low, close, last traded price and volume within specific dates for a specific symbol. From date is mandatory. End date is optional and defaults to yesterday.
+   Gets the historical candle data such as Open, high, low, close, last traded price and volume within specific dates for a specific symbol. From date is mandatory. End date is optional and defaults to yesterday.
 
         
 ### Parameters:
@@ -1290,7 +1290,7 @@
 
 ##  Index Historical CandleData - Method - GET
 
-    Gets the Index historical candle data such as Open, high, low, close, last traded price and volume within specific dates for a specific index. From date is mandatory. End date is optional and defaults to Today.
+   Gets the Index historical candle data such as Open, high, low, close, last traded price and volume within specific dates for a specific index. From date is mandatory. End date is optional and defaults to Today.
 
         
 ### Parameters:
@@ -1362,7 +1362,7 @@
 
 ##  Intraday candle data - Method - GET
 
-    Gets the Intraday candle data such as Open, high, low, close and volume within specific time period per min for a specific symbol.
+   Gets the Intraday candle data such as Open, high, low, close and volume within specific time period per min for a specific symbol.
 
         
 ### Parameters:
@@ -1428,7 +1428,7 @@
 
 ##  Index IntraDay candle data - Method - GET
 
-    Gets the Index intraday candle data such as Open, high, low, close and volume within specific time period per min for a specific index.
+   Gets the Index intraday candle data such as Open, high, low, close and volume within specific time period per min for a specific index.
 
         
 ### Parameters:
@@ -1497,7 +1497,7 @@
 
 ##  User Logout - Method - DELETE
 
-    Logging out user from the application
+   Logging out user from the application
 
         
 ### Parameters:
