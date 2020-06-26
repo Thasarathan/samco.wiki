@@ -1,5 +1,3 @@
-### StockNote API's
-
 ### Login Api - Method - POST
 
    The Java Bridge allow the user authentication using the UserLoginApi. A valid StockNote Trading Account and subscription to StockNote API Services is a pre-requisite for successful authentication.
@@ -16,8 +14,7 @@
     loginRequest.setPassword("Password@123");
     loginRequest.setYob("1993");
     LoginResponse loginResponse = userLoginApi.login(loginRequest);
-
-    
+ 
 ### Login Response:
 
     {
@@ -43,132 +40,92 @@
         "MIS"
     ]
    }
-   
-  
+    
 #### Using that session we can call any other api’s through java sdk
 
-###  Quote api - Method - GET
+###  Quote:
 
    Get market depth details for a specific equity scrip including but not limited to values like last trade price, previous close price, change value, change percentage, bids/asks, upper and lower circuit limits etc. This helps user with market picture of an equity scrip using which he will be able to place an order.
 
-   To access quote api we have to pass these input's 1. session 2. exchange 3. symbol and it will return QuoteResponse
-        
-### Parameters:
+#### Parameters:
 
     sessionToken, exchange, symbol
     
-### Sample code:
+#### Sample Quote request:
 
-    QuoteRequest quoteRequest = new QuoteRequest("a51a7bd8f0e46c304536f4719c872ea7", "NSE", "SBIN");
-    QuoteResponse quoteDetails = httpConnection.getQuoteDetails(quoteRequest);
-    
-    ObjectMapper objectMapper = new ObjectMapper();
-    String prettyJsonString = objectMapper.writerWithDefaultPrettyPrinter().writeValueAsString(quoteDetails);
-    System.out.println("quote search res --->>>  " + prettyJsonString);
-    
-### Example request:
-    
-    https://api.stocknote.com/quote/getQuote?exchange=NSE&symbolName=SBIN
-    
-### Response:  
-
-### Example output of successful
+    QuoteApi quoteApi = new QuoteApi();
+    MarketDepthResponse quote = quoteApi.getQuote("0ecb3155b58dca27e3813ca4bea025ce", "SBIN", "NSE");
+     
+#### Sample Quote Response:
 
     {
-      "serverTime": "26/05/20 14:09:56",
-      "msgId": "70414ca5-230e-467b-81cb-62af0a5f2b95",
+      "serverTime": "26/06/20 16:17:48",
+      "msgId": "786cdd94-2fc9-4c38-8f14-672ec64dd032",
       "status": "Success",
-      "statusMessage": "Quote details retrieved successfully",
-      "symbolName": "SBIN",
-      "tradingSymbol": "SBIN-EQ",
+      "statusMessage": "Quote details retrieved successfully.",
+      "symbolName": "RELIANCE",
+      "tradingSymbol": "RELIANCE",
       "exchange": "NSE",
-      "companyName": "STATE BANK OF INDIA",
-      "lastTradedTime": "26/05/2020 14:09:55",
-      "lastTradedPrice": "151.00",
-      "previousClose": "150.85",
-      "changeValue": "0.15",
-      "changePercentage": "0.10",
-      "lastTradedQuantity": "16",
-      "lowerCircuitLimit": "135.80",
-      "upperCircuitLimit": "165.90",
-      "averagePrice": "151.96",
-      "openValue": "152.40",
-      "highValue": "153.20",
-      "lowValue": "150.55",
-      "closeValue": "150.85",
-      "totalBuyQuantity": "3140492",
-      "totalSellQuantity": "9899407",
-      "totalTradedValue": "592.47019 (Crs)",
-      "totalTradedVolume": "38988562",
-      "yearlyHighPrice": "373.80",
-      "yearlyLowPrice": "149.45",
+      "companyName": "RELIANCE INDUSTRIES LTD",
+      "lastTradedTime": "26/06/2020 13:02:09",
+      "lastTradedPrice": "1600.00",
+      "previousClose": "1456.90",
+      "changeValue": "143.10",
+      "changePercentage": "9.82",
+      "lastTradedQuantity": "1",
+      "lowerCircuitLimit": "1427.85",
+      "upperCircuitLimit": "1745.15",
+      "averagePrice": "1599.29",
+      "openValue": "1586.50",
+      "highValue": "1600.00",
+      "lowValue": "1575.50",
+      "closeValue": "1456.90",
+      "totalBuyQuantity": "50092",
+      "totalSellQuantity": "49421",
+      "totalTradedValue": "9.6437187 (Lacs)",
+      "totalTradedVolume": "603",
+      "yearlyHighPrice": "1614.45",
+      "yearlyLowPrice": "1055.00",
+      "tickSize": "0.05",
+      "openInterest": "5",
       "bestBids": [
-          {
-              "number": "1",
-              "quantity": "9105",
-              "price": "150.95"
-          },
-          {
-              "number": "2",
-              "quantity": "16880",
-              "price": "150.90"
-          },
-          {
-              "number": "3",
-              "quantity": "20776",
-              "price": "150.85"
-          },
-          {
-              "number": "4",
-              "quantity": "38364",
-              "price": "150.80"
-          },
-          {
-              "number": "5",
-              "quantity": "23566",
-              "price": "150.75"
-          }
+        {
+          "number": "2",
+          "quantity": "88",
+          "price": "1575.55"
+        }
       ],
-      "listingId": "3045_NSE"
-      }
- 
-### Example output of error condition
-
-    {
-      "serverTime": "26/05/20 14:15:46",
-      "validationErrors": [
-          "Please enter a valid exchange - BSE/NSE/NFO/CDS/MCX"
-       ]
+      "bestAsks": [
+        {
+          "number": "2",
+          "quantity": "88",
+          "price": "1575.55"
+        }
+      ],
+      "expiryDate": "18 Jun 20",
+      "spotPrice": "1578.35",
+      "instrument": "EQ",
+      "lotQuantity": "500",
+      "listingId": "2885_NSE",
+      "openInterestChange": "285500",
+      "getoIChangePer": "13.57"
     }
-
-##  Equity Search api - Method - GET
+ 
+###  Search Equity & Derivative:
 
    This API is used to search equity, derivatives and commodity scrips based on user provided search symbol and exchange name.
 
-   To access Equity Search api we have to pass these input's 1. session 2. exchange 3. symbol and it will return EquitySearchResponse
-
-### Parameters:
+#### Parameters:
 
     sessionToken, exchange, symbol
     
-### Sample code:
+#### Sample Search Request:
 
-    EquitySearchRequest equitySearchRequest = new EquitySearchRequest("a51a7bd8f0e46c304536f4719c872ea7", "MCX",
-					"GOLD");
-    EquitySearchResponse equitySearchDetails = httpConnection.getEquitySearchDetails(equitySearchRequest);
-    
-    ObjectMapper objectMapper = new ObjectMapper();
-    String prettyJsonString = objectMapper.writerWithDefaultPrettyPrinter()
-    			.writeValueAsString(equitySearchDetails);
-    System.out.println("equity search res --->>>  " + prettyJsonString);
-    
-### Example request:
-    
-    https://api.stocknote.com/eqDervSearch/search?exchange=MCX&searchSymbolName=GOLD
-    
-### Response:  
-
-### Example output of successful
+    SearchEquityDerivativeApi api = new SearchEquityDerivativeApi();
+    EquitySearchResponse searchEquityDerivative = api.searchEquityDerivative("0b52369f1ea1b9e09ff8bdc65c377126",
+					"GOLD", "MCX");
+   
+#### Sample Search Response:
 
     {
       "msgId" : "7356eb6b-ab17-4b2c-84e7-46c9280e15d4",
@@ -195,16 +152,6 @@
          "quantityInLots" : "0",
          "exchange" : "MFO"
      } ]
-    }
-
- 
-### Example output of error condition
-
-    {
-      "serverTime" : "29/05/20 12:04:58",
-      "msgId" : "c6173a9f-b29a-404b-bb9d-a536e9c41f12",
-      "status" : "Failure",
-      "statusMessage" : "No Records Found please search a valid key with valid exchange"
     }
 
 ##  Place Order - Method - POST
