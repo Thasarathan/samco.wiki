@@ -322,42 +322,30 @@
       "statusMessage" : "Order cancelled successfully"
     }
 
-##  Place CO Order:
+### PlaceOrderCO:
 
-   This API allows you to place an equity/derivative order to the exchange i.e the place order request typically registers the order with OMS and when it happens successfully, a success response is returned. Successful placement of an order via the API does not imply its successful execution. To be precise, under normal scenarios, the whole flow of order execution starting with order placement, routing to OMS and transfer to the exchange, order execution, and confirmation from exchange happen real time. But due to various reasons like market hours, exchange related checks etc. This may not happen instantly. So when an order is successfully placed the placeOrder API returns an orderNumber in response, and in scenarios as above the actual order status can be checked separately using the orderStatus API call. This is for Placing CO Orders.
-
+   To place an equity/derivative order to the exchange i.e the place order CO request typically registers the order with OMS and when it happens successfully, a success response is returned. Successful placement of an order via the API does not imply its successful execution. To be precise, under normal scenarios, the whole flow of order execution starting with order placement, routing to OMS and transfer to the exchange, order execution, and confirmation from exchange happen real time. But due to various reasons like market hours, exchange related checks etc. This may not happen instantly. So when an order is successfully placed the placeOrderCO returns an orderNumber in response, and in scenarios as above the actual order status can be checked separately using the orderStatus API call. This is for Placing CO Orders.
         
-### Parameters:
+#### Parameters:
 
-    sessionToken, exchange, symbolName, transactionType, orderType, quantity, disclosedQuantity, orderValidity, productType, afterMarketOrderFlag, triggerPrice
+    session_token, symbol_name, exchange, transactionType, orderType, price, quantity, disclosedQuantity, orderValidity, productType, marketProtection, triggerPrice
     
-### Sample code:
+#### Sample PlaceOrderCO Request:
 
+    OrdersApi ordersApi = new OrdersApi();
     OrderRequestCO orderRequest = new OrderRequestCO();
-    orderRequest.setSessionToken("f13cf6b862191d4e7b99c49bc775a78e");
     orderRequest.setSymbolName("RELIANCE");
-    orderRequest.setExchange("BSE");
+    orderRequest.setExchange("NSE");
     orderRequest.setTransactionType("BUY");
-    orderRequest.setOrderType("MK");
+    orderRequest.setOrderType("MKT");
     orderRequest.setQuantity("15");
     orderRequest.setDisclosedQuantity("");
     orderRequest.setOrderValidity("DAY");
     orderRequest.setProductType("CO");
-    orderRequest.setAfterMarketOrderFlag("YES");
-    orderRequest.setTriggerPrice("600");
-    OrderResponse placeOrder = httpConnection.placeOrder(orderRequest);
-
-    ObjectMapper objectMapper = new ObjectMapper();
-    String prettyJsonString = objectMapper.writerWithDefaultPrettyPrinter().writeValueAsString(placeOrder);
-    System.out.println("place orderCO res --->>>  " + prettyJsonString);
+    orderRequest.setTriggerPrice("1300");
+    OrderResponseCO placeOrderCO = ordersApi.placeOrderCO("d7a319e146521bebe3ef9faf788d9c74", orderRequest);
     
-### Example request:
-    
-    https://api.stocknote.com/order/placeOrderCO
-    
-### Response:  
-
-### Example output of successful
+#### Sample PlaceOrderCO Response:
 
     {
       "serverTime" : "01/06/20 14:36:34",
@@ -387,28 +375,18 @@
       }
     }
 
-### Example output of error condition
+###  PlaceOrderBO:
 
-    {
-      "serverTime" : "01/06/20 10:13:59",
-      "status" : "Failure",
-      "statusMessage" : "Price value not within Trigger price range"
-    }
-
-
-##  Place BO Order - Method - POST
-
-   This API allows you to place an equity/derivative order to the exchange i.e the place order request typically registers the order with OMS and when it happens successfully, a success response is returned. Successful placement of an order via the API does not imply its successful execution. To be precise, under normal scenarios, the whole flow of order execution starting with order placement, routing to OMS and transfer to the exchange, order execution, and confirmation from exchange happen real time. But due to various reasons like market hours, exchange related checks etc. This may not happen instantly. So when an order is successfully placed the placeOrder API returns an orderNumber in response, and in scenarios as above the actual order status can be checked separately using the orderStatus API call. This is for Placing BO Orders.
-
+   To place an equity/derivative order to the exchange i.e the place order BO request typically registers the order with OMS and when it happens successfully, a success response is returned. Successful placement of an order via the API does not imply its successful execution. To be precise, under normal scenarios, the whole flow of order execution starting with order placement, routing to OMS and transfer to the exchange, order execution, and confirmation from exchange happen real time. But due to various reasons like market hours, exchange related checks etc. This may not happen instantly. So when an order is successfully placed the placeOrderBO returns an orderNumber in response, and in scenarios as above the actual order status can be checked separately using the orderStatus API call. This is for Placing BO Orders.
         
-### Parameters:
+#### Parameters:
 
-    sessionToken, exchange, symbolName, transactionType, orderType, quantity, disclosedQuantity, price, priceType, valueType, orderValidity, productType, squareOffValue, stopLossValue, trailingStopLoss
+    session_token, exchange, symbolName, transactionType, orderType, quantity, disclosedQuantity, price, priceType, valueType, orderValidity, productType, squareOffValue, stopLossValue, trailingStopLoss
     
-### Sample code:
+#### Sample PlaceOrderBO Request:
 
+    OrdersApi ordersApi = new OrdersApi();
     OrderRequestBO orderRequest = new OrderRequestBO();
-    orderRequest.setSessionToken("d6fb7c12e9f0be7e5aa16252681f728c");
     orderRequest.setSymbolName("TCS");
     orderRequest.setExchange("BSE");
     orderRequest.setTransactionType("BUY");
@@ -423,19 +401,9 @@
     orderRequest.setSquareOffValue("100");
     orderRequest.setStopLossValue("50");
     orderRequest.setTrailingStopLoss("30");
-    OrderResponse placeOrder = httpConnection.placeOrder(orderRequest);
-
-    ObjectMapper objectMapper = new ObjectMapper();
-    String prettyJsonString = objectMapper.writerWithDefaultPrettyPrinter().writeValueAsString(placeOrder);
-    System.out.println("place orderBO res --->>>  " + prettyJsonString);
+    OrderResponseBO placeOrderBO = ordersApi.placeOrderBO("c3d1ffff0067c533a0c0bb6fce1bf565", orderRequest);
     
-### Example request:
-    
-    https://api.stocknote.com/order/placeOrderBO
-    
-### Response:  
-
-### Example output of successful
+#### Sample PlaceOrderBO Response:
 
     {
       "serverTime" : "01/06/20 14:58:38",
@@ -465,42 +433,20 @@
       }
     }
 
+### CancelOrderCO:
 
-### Example output of error condition
+   For Cancellation/exit of CO orders pass main leg Order number. If main leg is in Open/Pending state that order will be cancelled. If the main leg is executed and the sublegs are created and in open/Trigger pending state, the order will be exited. If the main leg is executed and if Stop loss is hit, API will return error message "SubOrder is in Executed status. Cannot exit/cancel such orders.
+  
+#### Parameters:
 
-    {
-      "serverTime" : "01/06/20 10:13:59",
-      "status" : "Failure",
-      "statusMessage" : "Price value not within Trigger price range"
-    }
-
-
-##  Cancel CO Order - Method - DELETE
-
-   An order which is open or pending in system can be cancelled. In other words, cancellation cannot be initiated for already Executed, Rejected orders. This is for cancelling CO Orders.
-
-        
-### Parameters:
-
-    sessionToken, orderNumber
+    session_token, order_number
     
-### Sample code:
+#### Sample CancelOrderCO Request:
 
-    CancelOrderRequest cancelOrderRequest = new CancelOrderRequest("0dfbe105e978b7ff2daf123338c62da1",
-					"200515000000004");
-    CancelOrderResponse cancelOrderCO = httpConnection.cancelOrderCO(cancelOrderRequest);
+    OrdersApi ordersApi = new OrdersApi();
+    CancelOrderResponse cancelOrderResponse = ordersApi.cancelOrderCO(session_token, "200618000000075");
 
-    ObjectMapper objectMapper = new ObjectMapper();
-    String prettyJsonString = objectMapper.writerWithDefaultPrettyPrinter().writeValueAsString(cancelOrderCO);
-    System.out.println("Cancel orderCO res --->>>  " + prettyJsonString);
-    
-### Example request:
-    
-    https://api.stocknote.com/order/exitCO?orderNumber=200529000000059
-    
-### Response:  
-
-### Example output of successful
+#### sample CancelOrderCO Response:
 
     {
       "serverTime" : "01/06/20 16:06:25",
@@ -510,42 +456,20 @@
       "statusMessage" : "Cover Order 200601000000129exited successfully"
     }
 
+### CancelOrderBO:
 
-### Example output of error condition
-
-    {
-      "serverTime" : "01/06/20 16:07:55",
-      "msgId" : "483f9022-9a3a-4841-98bf-6d516c32b4d5",
-      "status" : "Failure",
-      "statusMessage" : "please enter a Main OrderNumber"
-    }
-
-
-##  Cancel BO Order - Method - DELETE
-
-   An order which is open or pending in system can be cancelled. In other words, cancellation cannot be initiated for already Executed, Rejected orders. This is for cancelling BO Orders.
-
+   For Cancellation/exit of BO orders pass main leg Order number. If main leg is in Open/Pending state that order will be cancelled. If the main leg is executed and the sublegs are created and in open/Trigger pending state, the order will be exited. If the main leg is executed and if either of Stop loss or target is hit, API will return error message "SubOrder is in Executed status. Cannot exit/cancel such orders.
         
-### Parameters:
+#### Parameters:
 
-    sessionToken, orderNumber
+    session_token, order_number
     
-### Sample code:
+#### Sample CancelOrderBO Request:
 
-    ExitBORequest cancelOrderRequest = new ExitBORequest("4bbca6d35ad113f98b2a3c93d5ed9543", "200514000000049");
-    ExitBOResponse cancelOrderBO = httpConnection.cancelOrderBO(cancelOrderRequest);
+    OrdersApi ordersApi = new OrdersApi();
+    CancelOrderResponse cancelOrderResponse = ordersApi.cancelOrderBO(session_token, "200619000000003");
 
-    ObjectMapper objectMapper = new ObjectMapper();
-    String prettyJsonString = objectMapper.writerWithDefaultPrettyPrinter().writeValueAsString(cancelOrderBO);
-    System.out.println("Cancel orderBO res --->>>  " + prettyJsonString);
-    
-### Example request:
-    
-    https://api.stocknote.com/order/exitBO?orderNumber=200514000000049
-    
-### Response:  
-
-### Example output of successful
+#### sample CancelOrderBO Response:
 
     {
       "serverTime" : "01/06/20 16:11:24",
@@ -554,18 +478,6 @@
       "orderNumber" : "200601000000134",
       "statusMessage" : "Bracket Order exited successfully"
     }
-
-
-### Example output of error condition
-
-    {
-      "serverTime" : "01/06/20 16:10:06",
-      "msgId" : "1b5217d1-cf5c-4f16-97eb-d1e3205ba04b",
-      "status" : "Failure",
-      "orderNumber" : "200514000000049",
-      "statusMessage" : "Please enter a Main OrderNumber"
-    }
-
 
 ##  TriggerOrders - Method - GET
 
