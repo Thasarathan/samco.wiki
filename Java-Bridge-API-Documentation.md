@@ -2,11 +2,11 @@
 
    The Java Bridge allow the user authentication using the UserLoginApi. A valid StockNote Trading Account and subscription to StockNote API Services is a pre-requisite for successful authentication.
 
-### Parameters:
+#### Parameters:
 
     userId, password, yob
     
-### Login Sample Request:
+#### Login Sample Request:
 
     UserLoginApi userLoginApi = new UserLoginApi();
     LoginRequest loginRequest = new LoginRequest();
@@ -15,7 +15,7 @@
     loginRequest.setYob("1993");
     LoginResponse loginResponse = userLoginApi.login(loginRequest);
  
-### Login Response:
+#### Sample Login Response:
 
     {
     "serverTime": "26/05/20 13:50:32",
@@ -49,7 +49,7 @@
 
 #### Parameters:
 
-    sessionToken, exchange, symbol
+    session_token, exchange, symbol_name
     
 #### Sample Quote request:
 
@@ -111,13 +111,13 @@
       "getoIChangePer": "13.57"
     }
  
-###  Search Equity & Derivative:
+### Search Equity & Derivative:
 
    This API is used to search equity, derivatives and commodity scrips based on user provided search symbol and exchange name.
 
 #### Parameters:
 
-    sessionToken, exchange, symbol
+    session_token, exchange, symbol_name
     
 #### Sample Search Request:
 
@@ -154,16 +154,15 @@
      } ]
     }
 
-##  Place Order - Method - POST
+### PlaceOrder:
 
-   This API allows you to place an equity/derivative order to the exchange i.e the place order request typically registers the order with OMS and when it happens successfully, a success response is returned. Successful placement of an order via the API does not imply its successful execution. To be precise, under normal scenarios, the whole flow of order execution starting with order placement, routing to OMS and transfer to the exchange, order execution, and confirmation from exchange happen real time. But due to various reasons like market hours, exchange related checks etc. This may not happen instantly. So when an order is successfully placed the placeOrder API returns an orderNumber in response, and in scenarios as above the actual order status can be checked separately using the orderStatus API call.This is for Placing CNC, MIS and NRML Orders.
-
-        
-### Parameters:
-
-    sessionToken, exchange, symbol, transactionType, orderType, quantity, disclosedQuantity, orderValidity, productType, afterMarketOrderFlag
+   To place an equity/derivative order to the exchange i.e the place order request typically registers the order with OMS and when it happens successfully, a success response is returned. Successful placement of an order via the API does not imply its successful execution. To be precise, under normal scenarios, the whole flow of order execution starting with order placement, routing to OMS and transfer to the exchange, order execution, and confirmation from exchange happen real time. But due to various reasons like market hours, exchange related checks etc. This may not happen instantly. So when an order is successfully placed the PlaceOrder API returns an OrderNumber in response, and in scenarios as above the actual order status can be checked separately using the OrderStatus API call .This is for Placing CNC, MIS and NRML Orders.
     
-### Sample code:
+#### Parameters:
+
+    session_token, symbol_name, exchange, transactionType, orderType, price, quantity, disclosedQuantity, orderValidity, productType, marketProtection
+    
+#### Sample PlaceOrder Request:
 
     OrderRequest orderRequest = new OrderRequest();
     orderRequest.setSessionToken("a51a7bd8f0e46c304536f4719c872ea7");
