@@ -1,29 +1,24 @@
-##  StockNote API's
+### StockNote API's
 
-##  Login Api - Method - POST
+### Login Api - Method - POST
 
-   The Java Bridge allow the user authentication using the Login API. A valid StockNote Trading Account and subscription to StockNote API Services is a pre-requisite for successful authentication.
+   The Java Bridge allow the user authentication using the UserLoginApi. A valid StockNote Trading Account and subscription to StockNote API Services is a pre-requisite for successful authentication.
 
 ### Parameters:
 
     userId, password, yob
     
-### Sample code:
+### Login Sample Request:
 
-    LoginRequest loginRequest = new LoginRequest("userId", "password", "yob");
-    LoginResponse loginResponse = httpConnection.getLoginSession(loginRequest);
+    UserLoginApi userLoginApi = new UserLoginApi();
+    LoginRequest loginRequest = new LoginRequest();
+    loginRequest.setUserId("DT30974");
+    loginRequest.setPassword("Password@123");
+    loginRequest.setYob("1993");
+    LoginResponse loginResponse = userLoginApi.login(loginRequest);
+
     
-    ObjectMapper objectMapper = new ObjectMapper();
-    String prettyJsonString = objectMapper.writerWithDefaultPrettyPrinter().writeValueAsString(loginResponse);
-    System.out.println("login session ----->>> " + prettyJsonString);
-
-### Example request:
-
-    https://api.stocknote.com/login
-    
-### Response:  
-
-### Example output of successful
+### Login Response:
 
     {
     "serverTime": "26/05/20 13:50:32",
@@ -49,18 +44,10 @@
     ]
    }
    
-### Example output of error condition
-
-    {
-      "serverTime": "26/05/20 13:53:05",
-      "msgId": "ffb0be73-4620-491e-9f43-d50c692ea0ec",
-      "status": "Failure",
-      "statusMessage": "Invalid Password"
-    }
   
-### Using that session we can call any other api’s 
+#### Using that session we can call any other api’s through java sdk
 
-##  Quote api - Method - GET
+###  Quote api - Method - GET
 
    Get market depth details for a specific equity scrip including but not limited to values like last trade price, previous close price, change value, change percentage, bids/asks, upper and lower circuit limits etc. This helps user with market picture of an equity scrip using which he will be able to place an order.
 
