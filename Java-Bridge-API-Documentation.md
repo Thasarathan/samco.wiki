@@ -516,7 +516,7 @@
 
 ### OptionChain:
 
-#### To search OptionChain for equity, derivatives and commodity scrips based on user provided search symbol and exchange name. 
+    To search OptionChain for equity, derivatives and commodity scrips based on user provided search symbol and exchange name. 
       
 #### Parameters:
 
@@ -555,7 +555,7 @@
 
    Gets the user cash balances, available margin for trading in equity and commodity segments.
       
-### Parameters:
+#### Parameters:
 
     session_token
     
@@ -706,7 +706,7 @@
     HoldingsApi holdingsApi = new HoldingsApi();
     HoldingResponse holding = holdingsApi.getHolding(session_token);
 
-### Sample Holdings Response:
+#### Sample Holdings Response:
 
     {
       "serverTime": "25/06/20 13:46:16",
@@ -968,7 +968,7 @@
 
    Gets the Index intraday candle data such as Open, high, low, close and volume within specific time period per min for a specific index.
       
-### Parameters:
+#### Parameters:
 
     session_token, indexName, fromDate, toDate
     
