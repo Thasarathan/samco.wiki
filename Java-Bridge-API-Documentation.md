@@ -479,33 +479,20 @@
       "statusMessage" : "Bracket Order exited successfully"
     }
 
-##  TriggerOrders - Method - GET
+### TriggerOrders:
 
-   This API allows you to get the trigger order numbers in case of BO and CO orders so that their attribute values can be modified for BO orders, it will give the order identifiers. For Stop loss leg and target leg. Similarly for CO orders, it will return order identifier of stop loss leg only. Using the order identifier, the user would be able to modify the order attributes using the modifyOrder API. Refer modifyOrder API documentation for the parameters details.
-
+   To get the trigger order numbers in case of BO and CO orders so that their attribute values can be modified for BO orders, it will give the order identifiers. For Stop loss leg and target leg. Similarly for CO orders, it will return order identifier of stop loss leg only. Using the order identifier, the user would be able to modify the order attributes using the modifyOrder API. Refer modifyOrder API documentation for the parameters details. 
         
-### Parameters:
+#### Parameters:
 
-    sessionToken, orderNumber
+    session_token, order_number
     
-### Sample code:
+#### Sample TriggerOrders Request:
 
-    TriggerOrderRequest triggerOrderRequest = new TriggerOrderRequest("4bbca6d35ad113f98b2a3c93d5ed9543",
-					"200514000000041");
-    TriggerOrdersResponse triggerOrdersResponse = httpConnection.getTriggerOrderNumbers(triggerOrderRequest);
+    OrdersApi ordersApi = new OrdersApi();
+    TriggerOrdersResponse triggerOrderNumbers = ordersApi.getTriggerOrderNumbers(session_token, "200514000000041");
 
-    ObjectMapper objectMapper = new ObjectMapper();
-    String prettyJsonString = objectMapper.writerWithDefaultPrettyPrinter()
-			.writeValueAsString(triggerOrdersResponse);
-    System.out.println("trigger order res --->>>  " + prettyJsonString);
-    
-### Example request:
-    
-    https://api.stocknote.com/order/getTriggerOrders?orderNumber=200514000000041
-    
-### Response:  
-
-### Example output of successful
+#### Sample TriggerOrders Response:
 
     {
       "serverTime" : "01/06/20 14:06:46",
@@ -527,45 +514,20 @@
       } ]
     }
 
+### OptionChain:
 
-### Example output of error condition
+#### To search OptionChain for equity, derivatives and commodity scrips based on user provided search symbol and exchange name. 
+      
+#### Parameters:
 
-    {
-      "serverTime" : "01/06/20 15:20:33",
-      "msgId" : "db7cc81b-6c49-4d05-8651-2848ec645fcd",
-      "status" : "Failure",
-      "statusMessage" : "No Trigger Orders Available. Main Order is in Open/Pending status."
-    }
-
-
-##  OptionChain - Method - GET
-
-#   Neet to write 
-
-        
-### Parameters:
-
-    sessionToken, exchange, symbol, expiryDate, strikePrice, optionType
-    option fields - expiryDate, strikePrice, optionType
+    session_token, symbol_name, exchange, expiry_date, strike_price, option_type
     
-### Sample code:
+#### Sample OptionChain Request:
 
-    OptionChainRequest optionChainRequest = new OptionChainRequest("6f91254de530b404620697794c91c1f9", "NSE",
-					"INFY", "2020-06-25", "950", "CE");
-    OptionChainResponse optionChainDetails = httpConnection.getOptionChainDetails(optionChainRequest);
+    OptionApi optionApi = new OptionApi();
+    OptionChainResponse optionChainResponse = optionApi.getOptionContracts(session_token, "INFY", "NSE", "2020-06-25", "950", "CE");
 
-    ObjectMapper objectMapper = new ObjectMapper();
-    String prettyJsonString = objectMapper.writerWithDefaultPrettyPrinter()
-			.writeValueAsString(optionChainDetails);
-    System.out.println("option chain res  ----->>>  :  " + prettyJsonString);
-    
-### Example request:
-    
-    https://api.stocknote.com/option/optionChain?exchange=NSE&searchSymbolName=INFY&expiryDate=2020-06-25&strikePrice=950&optionType=CE
-    
-### Response:  
-
-### Example output of successful
+#### Sample OptionChain Response:
 
     {
       "serverTime" : "01/06/20 18:49:55",
@@ -589,44 +551,20 @@
       } ]
     }
 
-
-### Example output of error condition
-
-    {
-      "serverTime" : "01/06/20 18:50:22",
-      "msgId" : "eb3b4501-02c0-454d-89d9-07c9666a2759",
-      "status" : "Failure",
-      "statusMessage" : "Please provide a valid Strike Price."
-    }
-
-
-##  User Limits - Method - GET
+###  UserLimits:
 
    Gets the user cash balances, available margin for trading in equity and commodity segments.
-
-        
+      
 ### Parameters:
 
-    sessionToken
+    session_token
     
-### Sample code:
+#### Sample UserLimit Request:
 
-    UserRequest userLimitRequest = new UserRequest("772632af5f32564329718608bc8b507");
-    UserLimitResponse userLimitResponse = httpConnection.getUserLimits(userLimitRequest);
+    UserLimitsApi userLimitsApi = new UserLimitsApi();
+    LimitResponse limits = userLimitsApi.getLimits(session_token);
 
-    ObjectMapper objectMapper = new ObjectMapper();
-    String prettyJsonString = objectMapper.writerWithDefaultPrettyPrinter()
-			.writeValueAsString(userLimitResponse);
-    System.out.println("user limit res --->>>  " + prettyJsonString);
-
-    
-### Example request:
-    
-    https://api.stocknote.com/limit/getLimits
-    
-### Response:  
-
-### Example output of successful
+#### Sample UserLimit Response:
 
     {
       "serverTime" : "29/05/20 15:34:05",
@@ -647,42 +585,20 @@
       }
     }
 
- 
-### Example output of error condition
-
-    {
-      "serverTime" : "29/05/20 15:34:42",
-      "status" : "Failure",
-      "statusMessage" : "Session Expired. Please login again."
-    }
-
-
-##  Orderbook - Method - GET
+### OrderBook:
 
    Orderbook retrieves and displays details of all orders placed by the user on a specific day. This API returns all states of the orders, namely, open, pending, rejected and executed ones.
+       
+#### Parameters:
 
-        
-### Parameters:
-
-    sessionToken
+    session_token
     
-### Sample code:
+#### Sample OrderBook Request:
 
-    UserRequest userLimitRequest = new UserRequest("ab8846fb77cee33c1aa175d5a6dac7ca");
-    OrderBookResponse orderBook = httpConnection.getOrderBook(userLimitRequest);
+    OrdersApi ordersApi = new OrdersApi();
+    OrderBookResponse orderBook = ordersApi.getOrderBook(session_token);
 
-    ObjectMapper objectMapper = new ObjectMapper();
-    String prettyJsonString = objectMapper.writerWithDefaultPrettyPrinter().writeValueAsString(orderBook);
-    System.out.println("order book res --->>>  " + prettyJsonString);
-
-    
-### Example request:
-    
-    https://api.stocknote.com/order/orderBook
-    
-### Response:  
-
-### Example output of successful
+#### Sample OrderBook Response:
 
     {
       "serverTime" : "29/05/20 15:43:49",
@@ -722,42 +638,22 @@
         "orderPlaceBy" : "--"
        } ]
     }
- 
-### Example output of error condition
 
-    {
-      "serverTime" : "29/05/20 15:34:42",
-      "status" : "Failure",
-      "statusMessage" : "Session Expired. Please login again."
-    }
-
-
-##  Trade Book - Method - GET
+### TradeBook:
 
    Details of all successfully executed orders placed by the user.
+       
+#### Parameters:
 
-        
-### Parameters:
-
-    sessionToken
+    session_token
     
-### Sample code:
+#### Sample TradeBook Request:
 
-    UserRequest userRequest = new UserRequest("ab8846fb77cee33c1aa175d5a6dac7ca");
-    TradeBookResponse tradeBook = httpConnection.getTradeBook(userRequest);
-
-    ObjectMapper objectMapper = new ObjectMapper();
-    String prettyJsonString = objectMapper.writerWithDefaultPrettyPrinter().writeValueAsString(tradeBook);
-    System.out.println("Trade Book res --->>>  " + prettyJsonString);
+    TradeBookApi tradeBookApi = new TradeBookApi();
+    TradeBookResponse tradeBook = tradeBookApi.getTradeBook("b2ac54e0e8e1477a87ebfdeda44524d3");
     
-### Example request:
-    
-    https://api.stocknote.com/trade/tradeBook
-    
-### Response:  
-
-### Example output of successful
-
+#### Sample TradeBook Response:
+ 
     {
       "serverTime" : "29/05/20 15:43:49",
       "msgId" : "d2b6770c-348b-4bd0-91fa-feb5b3d10d8d",
@@ -797,87 +693,78 @@
        } ]
     }
 
- 
-### Example output of error condition
-
-    {
-      "serverTime" : "29/05/20 15:34:42",
-      "status" : "Failure",
-      "statusMessage" : "Session Expired. Please login again."
-    }
-
-
-##  User Holdings - Method - GET
+###  Holdings:
 
    Get the details of the Stocks which client is holding. Here, you will be able to get the Client holdings which are bought under ‘CNC’ product type and are not sold yet.
+       
+#### Parameters:
 
-        
-### Parameters:
-
-    sessionToken
+    session_token
     
-### Sample code:
+#### Sample Holdings Request:
 
-    UserRequest userRequest = new UserRequest("ab8846fb77cee33c1aa175d5a6dac7ca");
-    HoldingResponse holding = httpConnection.getHolding(userRequest);
+    HoldingsApi holdingsApi = new HoldingsApi();
+    HoldingResponse holding = holdingsApi.getHolding(session_token);
 
-    ObjectMapper objectMapper = new ObjectMapper();
-    String prettyJsonString = objectMapper.writerWithDefaultPrettyPrinter().writeValueAsString(holding);
-    System.out.println("get holding res --->>>  " + prettyJsonString);
-    
-### Example request:
-    
-    https://api.stocknote.com/holding/getHoldings
-    
-### Response:  
-
-### Example output of successful
-
-#   need to change response
+### Sample Holdings Response:
 
     {
-      "serverTime" : "29/05/20 16:14:42",
-      "msgId" : "74ce7abe-31dc-48bb-9637-ceb90cb6330d",
-      "status" : "Failure",
-      "statusMessage" : "No Holdings found ! "
+      "serverTime": "25/06/20 13:46:16",
+      "msgId": "d58af813-8ed2-400d-b769-9d89f873376d",
+      "status": "Success",
+      "statusMessage": "User Holding details retrieved successfully",
+      "holdingSummary": {
+        "gainingTodayCount": "1",
+        "losingTodayCount": "2",
+        "totalGainAndLossAmount": "-17.15",
+        "portfolioValue": "13.40"
+      },
+      "holdingDetails": [
+        {
+            "averagePrice": "22.50",
+            "exchange": "BSE",
+            "lastTradedPrice": "0.00",
+            "previousClose": "23.00",
+            "productCode": "CNC",
+            "symbolDescription": "ASHOK ALCO-CHEM LTD.",
+            "tradingSymbol": "ASHOKALC",
+            "totalGainAndLoss": "-22.50",
+            "holdingsQuantity": "1",
+            "collateralQuantity": "-1",
+            "holdingsValue": "0.00",
+            "sellableQuantity": "0"
+        },
+        {
+            "averagePrice": "1.57",
+            "exchange": "NSE",
+            "lastTradedPrice": "2.30",
+            "previousClose": "2.10",
+            "productCode": "CNC",
+            "symbolDescription": "JAIPRAKASH ASSOCIATES LTD",
+            "tradingSymbol": "JPASSOCIAT-EQ",
+            "totalGainAndLoss": "1.45",
+            "holdingsQuantity": "2",
+            "collateralQuantity": "-2",
+            "holdingsValue": "4.60",
+            "sellableQuantity": "0"
+        }
+      ]
     }
 
- 
-### Example output of error condition
-
-    {
-      "serverTime" : "29/05/20 16:14:42",
-      "msgId" : "74ce7abe-31dc-48bb-9637-ceb90cb6330d",
-      "status" : "Failure",
-      "statusMessage" : "No Holdings found ! "
-    }
-
-
-##  User Positions - Method - GET
+### Positions:
 
    Get position details of the user (The details of equity, derivative, commodity, currency borrowed or owned by the user).
-
         
-### Parameters:
+#### Parameters:
 
-    sessionToken, positionType
+    session_token, position_type
     
-### Sample code:
+#### Sample Positions Request:
 
-    PositionRequest positionRequest = new PositionRequest("ab8846fb77cee33c1aa175d5a6dac7ca", "DAY");
-    PositionResponse positionResponse = httpConnection.getPositions(positionRequest);
-
-    ObjectMapper objectMapper = new ObjectMapper();
-    String prettyJsonString = objectMapper.writerWithDefaultPrettyPrinter().writeValueAsString(positionResponse);
-    System.out.println("get position res --->>>  " + prettyJsonString);
+    PositionsApi positionsApi = new PositionsApi();
+    PositionResponse positions = positionsApi.getPositions(session_token, "DAY");
     
-### Example request:
-    
-    https://api.stocknote.com/position/getPositions?positionType=DAY
-    
-### Response:  
-
-### Example output of successful
+#### Sample Positions Response:
 
     {
       "serverTime" : "01/06/20 15:13:06",
@@ -912,51 +799,29 @@
       }]
     }
 
-
-### Example output of error condition
-
-    {
-      "serverTime" : "01/06/20 15:15:52",
-      "msgId" : "0ca6e725-bf03-412a-933c-3125645ee3be",
-      "status" : "Failure",
-      "statusMessage" : "No Positions found ! "
-    }
-
-
-##  Position Conversion - Method - POST
+### PositionConversion:
 
    Convert an existing position of a margin product to a different margin product type. All or a subset of an existing position quantity can be converted to a different product type.The available margin product types are MARGIN_INTRADAY_SQUAREOFF(MIS), CASHNCARRY(CNC), NORMAL(NRML).
+       
+#### Parameters:
 
-        
-### Parameters:
-
-    sessionToken, exchange, symbol, transactionType, positionType, quantityToConvert, fromProductType, toProductType, netQuantity
+    session_token, exchange, symbol, transactionType, positionType, quantityToConvert, fromProductType, toProductType, netQuantity
     
-### Sample code:
+#### Sample PositionConverstion Request:
 
+    PositionsApi positionsApi = new PositionsApi();
     PositionConversionRequest conversionRequest = new PositionConversionRequest();
-    conversionRequest.setSessionToken("568a067f0fad56ad3a963643f61beffb");
-    conversionRequest.setSymbolName("TCS");
+    conversionRequest.setSymbolName("RELIANCE");
     conversionRequest.setExchange("BSE");
     conversionRequest.setTransactionType("BUY");
     conversionRequest.setPositionType("DAY");
     conversionRequest.setQuantityToConvert("2");
-    conversionRequest.setFromProductType("CNC");
-    conversionRequest.setToProductType("NRML");
+    conversionRequest.setFromProductType("MIS");
+    conversionRequest.setToProductType("CNC");
     conversionRequest.setNetQuantity("2");
-    PositionConversionResponse convertPosition = httpConnection.convertPosition(conversionRequest);
+    PositionConversionResponse positionConversionResponse = positionsApi.convertPosition(session_token, conversionRequest);
 
-    ObjectMapper objectMapper = new ObjectMapper();
-    String prettyJsonString = objectMapper.writerWithDefaultPrettyPrinter().writeValueAsString(convertPosition);
-    System.out.println("convert position res --->>>  " + prettyJsonString);
-    
-### Example request:
-    
-    https://api.stocknote.com/position/convertPosition
-    
-### Response:  
-
-### Example output of successful
+#### Sample PostionConverstion Response:
 
     {
       "serverTime" : "01/06/20 15:06:42",
@@ -965,44 +830,20 @@
       "statusMsg" : "Position Conversion from MIS to CNC successful"
     }
 
+### HistoricalCandleData:
 
-### Example output of error condition
+   Gets the historical candle data such as Open, high, low, close, last traded price and volume within specific dates for a specific symbol. From date is mandatory. End date is optional and defaults to Today.
+       
+#### Parameters:
 
-    {
-      "serverTime" : "01/06/20 15:08:47",
-      "msgId" : "c0dd09cd-bb73-4d0a-b8c6-9d02c5d3d9c7",
-      "status" : "Failure",
-      "statusMsg" : "Position Conversion  not successful - Error Msg - Error:RMS:Bad Input"
-    }
-
-
-##  Historical candle data - Method - GET
-
-   Gets the historical candle data such as Open, high, low, close, last traded price and volume within specific dates for a specific symbol. From date is mandatory. End date is optional and defaults to yesterday.
-
-        
-### Parameters:
-
-    sessionToken, exchange, symbol, fromDate, toDate
+    session_token, exchange, symbol, fromDate, toDate
     
-### Sample code:
+#### Sample HistoricalCandleData Request:
 
-    CandleDataRequest candleRequest = new CandleDataRequest("0a61decf3cb0be39ea82695187e01566", "BSE", "INFY",
-					"2019-01-01", "2020-02-01");
-    HistoricalCandleResponse historicalCandleData = httpConnection.getHistoricalCandleData(candleRequest);
+    HistoricalCandleDataApi historicalCandleDataApi = new HistoricalCandleDataApi();
+    HistoricalCandleResponse historicalCandleData = historicalCandleDataApi.getHistoricalCandleData(session_token, "INFY", "2019-01-01", "BSE", "2020-02-01");
 
-    ObjectMapper objectMapper = new ObjectMapper();
-    String prettyJsonString = objectMapper.writerWithDefaultPrettyPrinter()
-			.writeValueAsString(historicalCandleData);
-    System.out.println("historical candle data res --->>>  " + prettyJsonString);
-    
-### Example request:
-    
-    https://api.stocknote.com/history/candleData?exchange=BSE&symbolName=INFY&fromDate=2019-01-01&toDate=2020-02-01
-    
-### Response:  
-
-### Example output of successful
+#### Sample HistoricalCandleData respone:
 
     {
       "serverTime" : "31/05/20 20:18:07",
@@ -1034,45 +875,20 @@
       }]
     }
 
-
-### Example output of error condition
-
-    {
-      "serverTime" : "31/05/20 20:22:23",
-      "msgId" : "c1b03f67-be2b-49b8-8e54-f074bed4a8ac",
-      "status" : "Failure",
-      "statusMessage" : "Please limit the date range for 5 years"
-    }
-
-
-##  Index Historical CandleData - Method - GET
+### IndexHistoricalCandleData:
 
    Gets the Index historical candle data such as Open, high, low, close, last traded price and volume within specific dates for a specific index. From date is mandatory. End date is optional and defaults to Today.
-
         
-### Parameters:
+#### Parameters:
 
-    sessionToken, indexName, fromDate, toDate
+    session_token, indexName, fromDate, toDate
     
-### Sample code:
+#### Sample IndexHistoricalCandleData Request:
 
-    IndexCandleDataRequest candleDataRequest = new IndexCandleDataRequest("0a61decf3cb0be39ea82695187e01566",
-					"NIFTY 200", "2015-03-04", "2017-07-05");
-    IndexCandleDataResponse historicalIndexCandleData = httpConnection
-					.getIndexCandleData(candleDataRequest);
+    HistoricalCandleDataApi historicalCandleDataApi = new HistoricalCandleDataApi();
+    IndexCandleDataResponse indexCandleDataResponse = historicalCandleDataApi.getIndexCandleData(session_token, "NIFTY 200", "2015-03-04", "2017-03-05");
 
-    ObjectMapper objectMapper = new ObjectMapper();
-    String prettyJsonString = objectMapper.writerWithDefaultPrettyPrinter()
-			.writeValueAsString(historicalIndexCandleData);
-    System.out.println("index candle data res --->>>  " + prettyJsonString);
-    
-### Example request:
-    
-    https://api.stocknote.com/history/indexCandleData/?indexName=NIFTY 200&fromDate=2015-03-04&toDate=2017-03-05
-    
-### Response:  
-
-### Example output of successful
+#### Sample IndexHistoricalCandleData Response:
 
     {
       "serverTime" : "31/05/20 20:31:02",
@@ -1106,44 +922,20 @@
       }]
     }
 
-
-### Example output of error condition
-
-    {
-      "serverTime" : "31/05/20 20:34:40",
-      "msgId" : "faef0108-44e2-43ec-bd6d-cbeeacda3b5f",
-      "status" : "Failure",
-      "statusMessage" : "Please limit the date range for 5 years"
-    }
-
-
-##  Intraday candle data - Method - GET
+###  IntraDayCandleData:
 
    Gets the Intraday candle data such as Open, high, low, close and volume within specific time period per min for a specific symbol.
+      
+#### Parameters:
 
-        
-### Parameters:
-
-    sessionToken, exchange, symbol, fromDate, toDate
+    session_token, exchange, symbol, fromDate, toDate
     
-### Sample code:
+#### Sample IntraDayCandleData Request:
 
-    CandleDataRequest candleRequest = new CandleDataRequest("0a61decf3cb0be39ea82695187e01566", "BSE", "INFY",
-					"2020-04-20", "2020-05-10");
-    IntradayCandleResponse intradayCandleData = httpConnection.getIntradayCandleData(candleRequest);
+    IntraDayCandleDataApi intraDayCandleDataApi = new IntraDayCandleDataApi();
+    IntraDayCandleResponses intraDayCandleResponses = intraDayCandleDataApi.getIntradayCandleData(session_token, "INFY", "2020-04-20", "BSE", "2020-05-10");
 
-    ObjectMapper objectMapper = new ObjectMapper();
-    String prettyJsonString = objectMapper.writerWithDefaultPrettyPrinter()
-			.writeValueAsString(intradayCandleData);
-    System.out.println("intraday candle data res --->>>  " + prettyJsonString);
-    
-### Example request:
-    
-    https://api.stocknote.com/intraday/candleData?exchange=BSE&symbolName=INFY&fromDate=2020-04-20&toDate=2020-05-10
-    
-### Response:  
-
-### Example output of successful
+#### Sample IntraDayCandleData Response:
 
     {
       "serverTime" : "31/05/20 20:46:52",
@@ -1172,45 +964,20 @@
       }]
     }
 
-
-### Example output of error condition
-
-    {
-      "serverTime" : "31/05/20 20:47:44",
-      "msgId" : "a6307a3a-69a4-4a5c-9ba2-28b9337b2597",
-      "status" : "Failure",
-      "statusMessage" : "Please limit the date range for 30 days"
-    }
-
-
-##  Index IntraDay candle data - Method - GET
+### IndexIntraDayCandleData:
 
    Gets the Index intraday candle data such as Open, high, low, close and volume within specific time period per min for a specific index.
-
-        
+      
 ### Parameters:
 
-    sessionToken, indexName, fromDate, toDate
+    session_token, indexName, fromDate, toDate
     
-### Sample code:
+#### Sample IndexIntraDayCandleData Request:
 
-    IndexCandleDataRequest candleDataRequest = new IndexCandleDataRequest("33f250dee316939809949e03470b7e0a",
-					"NIFTY 200", "2020-01-15", "2020-02-10");
-    IndexIntraDayCandleDataResponse indexIntradayCandleData = httpConnection
-					.getIndexIntradayCandleData(candleDataRequest);
-	
-    ObjectMapper objectMapper = new ObjectMapper();
-    String prettyJsonString = objectMapper.writerWithDefaultPrettyPrinter()
-			.writeValueAsString(indexIntradayCandleData);
-    System.out.println("intraDay index candle data res --->>>  " + prettyJsonString);
-    
-### Example request:
-    
-    https://api.stocknote.com/intraday/indexCandleData?indexName=NIFTY 200&fromDate=2020-01-15&toDate=2020-02-10
-    
-### Response:  
+    IntraDayCandleDataApi intraDayCandleDataApi = new IntraDayCandleDataApi();
+    IndexIntraDayCandleDataResponse indexIntradayCandleData = intraDayCandleDataApi.getIndexIntradayCandleData(session_token, "NIFTY 200", "2020-01-15", "2020-02-10");
 
-### Example output of successful
+#### Sample IndexIntraDayCandleData Response:
 
     {
       "serverTime" : "02/06/20 18:19:42",
@@ -1241,55 +1008,24 @@
       } ]
     }
 
-
-### Example output of error condition
-
-    {
-      "serverTime" : "31/05/20 20:47:44",
-      "msgId" : "a6307a3a-69a4-4a5c-9ba2-28b9337b2597",
-      "status" : "Failure",
-      "statusMessage" : "Please limit the date range for 30 days"
-    }
-
-
-##  User Logout - Method - DELETE
+### Logout:
 
    Logging out user from the application
+      
+#### Parameters:
 
-        
-### Parameters:
-
-    sessionToken
+    session_token
     
-### Sample code:
+#### Sample Logout Request:
 
-    UserRequest userRequest = new UserRequest("33f250dee316939809949e03470b7e0a");
-    LogoutResponse logout = httpConnection.Logout(userRequest);
+    UserLogoutApi logoutApi = new UserLogoutApi();
+    SimpleResponse logout = logoutApi.logout(session_token);
 
-    ObjectMapper objectMapper = new ObjectMapper();
-    String prettyJsonString = objectMapper.writerWithDefaultPrettyPrinter().writeValueAsString(logout);
-    System.out.println("logout res --->>>  " + prettyJsonString);
-    
-### Example request:
-    
-    https://api.stocknote.com/logout
-    
-### Response:  
-
-### Example output of successful
+#### Sample Logout Response:
 
     {
       "serverTime" : "31/05/20 21:27:52",
       "msgId" : "41627994-5c96-411c-b15c-dbda00029269",
       "status" : "Success",
       "statusMessage" : "User has successfully logged out"
-    }
-
-
-### Example output of error condition
-
-    {
-      "serverTime" : "31/05/20 21:27:10",
-      "status" : "Failure",
-      "statusMessage" : "Session Expired. Please login again."
     }
