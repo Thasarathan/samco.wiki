@@ -10,9 +10,9 @@
 
     UserLoginApi userLoginApi = new UserLoginApi();
     LoginRequest loginRequest = new LoginRequest();
-    loginRequest.setUserId("DT30974");
-    loginRequest.setPassword("Password@123");
-    loginRequest.setYob("1993");
+    loginRequest.setUserId(user_id);
+    loginRequest.setPassword(password);
+    loginRequest.setYob(yob);
     LoginResponse loginResponse = userLoginApi.login(loginRequest);
  
 #### Sample Login Response:
@@ -54,62 +54,67 @@
 #### Sample Quote request:
 
     QuoteApi quoteApi = new QuoteApi();
-    MarketDepthResponse quote = quoteApi.getQuote("0ecb3155b58dca27e3813ca4bea025ce", "SBIN", "NSE");
+    MarketDepthResponse quote = quoteApi.getQuote(session_token, "SBIN", "NSE");
      
 #### Sample Quote Response:
 
     {
-      "serverTime": "26/06/20 16:17:48",
-      "msgId": "786cdd94-2fc9-4c38-8f14-672ec64dd032",
+      "serverTime": "26/05/20 14:09:56",
+      "msgId": "70414ca5-230e-467b-81cb-62af0a5f2b95",
       "status": "Success",
-      "statusMessage": "Quote details retrieved successfully.",
-      "symbolName": "RELIANCE",
-      "tradingSymbol": "RELIANCE",
+      "statusMessage": "Quote details retrieved successfully",
+      "symbolName": "SBIN",
+      "tradingSymbol": "SBIN-EQ",
       "exchange": "NSE",
-      "companyName": "RELIANCE INDUSTRIES LTD",
-      "lastTradedTime": "26/06/2020 13:02:09",
-      "lastTradedPrice": "1600.00",
-      "previousClose": "1456.90",
-      "changeValue": "143.10",
-      "changePercentage": "9.82",
-      "lastTradedQuantity": "1",
-      "lowerCircuitLimit": "1427.85",
-      "upperCircuitLimit": "1745.15",
-      "averagePrice": "1599.29",
-      "openValue": "1586.50",
-      "highValue": "1600.00",
-      "lowValue": "1575.50",
-      "closeValue": "1456.90",
-      "totalBuyQuantity": "50092",
-      "totalSellQuantity": "49421",
-      "totalTradedValue": "9.6437187 (Lacs)",
-      "totalTradedVolume": "603",
-      "yearlyHighPrice": "1614.45",
-      "yearlyLowPrice": "1055.00",
-      "tickSize": "0.05",
-      "openInterest": "5",
+      "companyName": "STATE BANK OF INDIA",
+      "lastTradedTime": "26/05/2020 14:09:55",
+      "lastTradedPrice": "151.00",
+      "previousClose": "150.85",
+      "changeValue": "0.15",
+      "changePercentage": "0.10",
+      "lastTradedQuantity": "16",
+      "lowerCircuitLimit": "135.80",
+      "upperCircuitLimit": "165.90",
+      "averagePrice": "151.96",
+      "openValue": "152.40",
+      "highValue": "153.20",
+      "lowValue": "150.55",
+      "closeValue": "150.85",
+      "totalBuyQuantity": "3140492",
+      "totalSellQuantity": "9899407",
+      "totalTradedValue": "592.47019 (Crs)",
+      "totalTradedVolume": "38988562",
+      "yearlyHighPrice": "373.80",
+      "yearlyLowPrice": "149.45",
       "bestBids": [
-        {
-          "number": "2",
-          "quantity": "88",
-          "price": "1575.55"
-        }
+          {
+              "number": "1",
+              "quantity": "9105",
+              "price": "150.95"
+          },
+          {
+              "number": "2",
+              "quantity": "16880",
+              "price": "150.90"
+          },
+          {
+              "number": "3",
+              "quantity": "20776",
+              "price": "150.85"
+          },
+          {
+              "number": "4",
+              "quantity": "38364",
+              "price": "150.80"
+          },
+          {
+              "number": "5",
+              "quantity": "23566",
+              "price": "150.75"
+          }
       ],
-      "bestAsks": [
-        {
-          "number": "2",
-          "quantity": "88",
-          "price": "1575.55"
-        }
-      ],
-      "expiryDate": "18 Jun 20",
-      "spotPrice": "1578.35",
-      "instrument": "EQ",
-      "lotQuantity": "500",
-      "listingId": "2885_NSE",
-      "openInterestChange": "285500",
-      "getoIChangePer": "13.57"
-    }
+      "listingId": "3045_NSE"
+      }
  
 ### Search Equity & Derivative:
 
@@ -122,8 +127,7 @@
 #### Sample Search Request:
 
     SearchEquityDerivativeApi api = new SearchEquityDerivativeApi();
-    EquitySearchResponse searchEquityDerivative = api.searchEquityDerivative("0b52369f1ea1b9e09ff8bdc65c377126",
-					"GOLD", "MCX");
+    EquitySearchResponse searchEquityDerivative = api.searchEquityDerivative(session_token, symbol_name, exchange);
    
 #### Sample Search Response:
 
@@ -164,8 +168,9 @@
     
 #### Sample PlaceOrder Request:
 
+
+    OrdersApi ordersApi = new OrdersApi();
     OrderRequest orderRequest = new OrderRequest();
-    orderRequest.setSessionToken("a51a7bd8f0e46c304536f4719c872ea7");
     orderRequest.setSymbolName("RELIANCE");
     orderRequest.setExchange("BSE");
     orderRequest.setTransactionType("BUY");
@@ -174,21 +179,10 @@
     orderRequest.setDisclosedQuantity("");
     orderRequest.setOrderValidity("DAY");
     orderRequest.setProductType("MIS");
-    orderRequest.setAfterMarketOrderFlag("NO");
-    OrderResponse placeOrder = httpConnection.placeOrder(orderRequest);
-
-    ObjectMapper objectMapper = new ObjectMapper();
-    String prettyJsonString = objectMapper.writerWithDefaultPrettyPrinter().writeValueAsString(placeOrder);
-    System.out.println("place order res --->>>  " + prettyJsonString);
-
-    
-### Example request:
-    
-    https://api.stocknote.com/order/placeOrder
-    
-### Response:  
-
-### Example output of successful
+    orderRequest.setAfterMarketOrderFlag("NO");		
+    OrderResponse placeOrder = ordersApi.placeOrder("e73c9229e8ce005ebbb86d5653e6e8b3", orderRequest);
+		     
+#### Sample PlaceOrder Response:  
 
     {
       "serverTime" : "29/05/20 12:43:06",
@@ -218,44 +212,20 @@
       }
     }
 
- 
-### Example output of error condition
-
-    {
-      "serverTime": "29/05/20 12:47:14",
-      "validationErrors": [
-          "Enter a Valid TranasctionType SELL/BUY"
-      ]
-    }
-
-##  Order Status - Method - GET
+###  Order Status:
 
    Get status of an order placed previously. This API returns all states of the orders,but not limited to open, pending, and partially filled ones.
+     
+#### Parameters:
 
-        
-### Parameters:
-
-    sessionToken, orderNumber
+    session_token, order_number
     
-### Sample code:
+#### Sample OrderStatus Request:
 
-    OrderStatusRequest orderStatusRequest = new OrderStatusRequest("eea56055feffe1880e3f09fedf539daa",
-					"200529000000091");
-    OrderStatusResponse orderStatusResponse = httpConnection.getOrderStatus(orderStatusRequest);
+    OrdersApi ordersApi = new OrdersApi();
+    OrderStatusResponse orderStatusResponse = ordersApi.getOrderStatus(session_token, "200618000000010");
 
-    ObjectMapper objectMapper = new ObjectMapper();
-    String prettyJsonString = objectMapper.writerWithDefaultPrettyPrinter()
- 			.writeValueAsString(orderStatusResponse);
-    System.out.println("order status res --->>>  " + prettyJsonString);
-
-    
-### Example request:
-    
-    https://api.stocknote.com/order/getOrderStatus?orderNumber=200424000000179
-    
-### Response:  
-
-### Example output of successful
+#### Sample OrderStatus Response:
 
     {
       "serverTime" : "29/05/20 13:31:37",
@@ -282,47 +252,24 @@
         "orderTime" : "29/05/2020 12:43:04"
       }
     }
- 
-### Example output of error condition
 
-    {
-      "serverTime" : "29/05/20 13:57:14",
-      "msgId" : "c7f828b6-6050-4f2d-b4d9-04372990d654",
-      "orderNumber" : "20052900000005",
-      "orderStatus" : "Failure",
-      "statusMessage" : "Not able to retrieve status of order 20052900000005-No Data"
-    }
-
-
-##  Modify Order - Method - PUT
+###  Modify Order:
 
    User would be able to modify some attributes of an order as long as it is with open/pending status in system. For modification order identifier is mandatory. With order identifier you need to send the optional parameter(s) which needs to be modified. In case the optional parameters aren't sent, the default will be considered from the original order. Modifiable attributes include quantity, Order Type (L,MKT, SL,SL-M). This API cannot be used for modifying attributes of an executed/rejected/cancelled order. Only the attribute that needs to be modified should be sent in the request alongwith the Order Identifier.
 
         
-### Parameters:
+#### Parameters:
 
-    sessionToken, orderNumber, quantity, orderType etc...
+    session_token, order_number, orderType, quantity, disclosedQuantity, orderValidity, price, triggerPrice, parentOrderId, marketProtection
     
-### Sample code:
+#### Sample ModifyOrder Request:
 
+    OrdersApi ordersApi = new OrdersApi();
     ModifyOrderRequest modifyOrderRequest = new ModifyOrderRequest();
-    modifyOrderRequest.setSessionToken("7d7f4df6f88a42a75eef5db5009e2d51");
-    modifyOrderRequest.setOrderNumber("200529000000059");
     modifyOrderRequest.setQuantity("20");
-    OrderResponse modifyOrder = httpConnection.modifyOrder(modifyOrderRequest);
+    OrderResponse modifyOrder = ordersApi.modifyOrder(session_token, "200529000000059", modifyOrderRequest);
 
-    ObjectMapper objectMapper = new ObjectMapper();
-    String prettyJsonString = objectMapper.writerWithDefaultPrettyPrinter().writeValueAsString(modifyOrder);
-    System.out.println("modify order res --->>>  " + prettyJsonString);
-
-    
-### Example request:
-    
-    https://api.stocknote.com/order/modifyOrder/200529000000059
-    
-### Response:  
-
-### Example output of successful
+#### Sample ModifyOrder Response:
 
     {
       "serverTime" : "29/05/20 14:12:42",
@@ -351,46 +298,21 @@
         "orderTime" : "29/05/2020 14:12:39"
        }
     }
- 
-### Example output of error condition
 
-    {
-      "serverTime" : "29/05/20 14:14:43",
-      "msgId" : "7248b48c-827b-4f58-8c42-8142fbc386a9",
-      "orderNumber" : "20052900000005",
-      "status" : "Failure",
-      "statusMessage" : "Not able to retrieve details of order 20052900000005"
-    }
-
-
-##  Cancel Order - Method - DELETE
+###  Cancel Order:
 
    An order which is open or pending in system can be cancelled. In other words, cancellation cannot be initiated for already Executed, Rejected orders.This is for CNC, MIS and NRML Orders.
+      
+#### Parameters:
 
-        
-### Parameters:
-
-    sessionToken, orderNumber
+    session_token, order_number
     
-### Sample code:
+#### Sample CancelOrder Request:
 
-    CancelOrderRequest cancelOrderRequest = new CancelOrderRequest();
-    cancelOrderRequest.setSessionToken("7d7f4df6f88a42a75eef5db5009e2d51");
-    cancelOrderRequest.setOrderNumber("200529000000059");
-    CancelOrderResponse cancelOrder = httpConnection.cancelOrder(cancelOrderRequest);
-
-    ObjectMapper objectMapper = new ObjectMapper();
-    String prettyJsonString = objectMapper.writerWithDefaultPrettyPrinter().writeValueAsString(cancelOrder);
-    System.out.println("cancel order res --->>>  " + prettyJsonString);
-
+    OrdersApi ordersApi = new OrdersApi();
+    CancelOrderResponse cancelOrderResponse = ordersApi.cancelOrder(session_token, "200529000000059");
     
-### Example request:
-    
-    https://api.stocknote.com/order/cancelOrder?orderNumber=200529000000059
-    
-### Response:  
-
-### Example output of successful
+#### Sample CancelOrder Response:
 
     {
       "serverTime" : "29/05/20 14:50:36",
@@ -400,17 +322,7 @@
       "statusMessage" : "Order cancelled successfully"
     }
 
- 
-### Example output of error condition
-
-    {
-      "serverTime" : "29/05/20 14:52:17",
-      "status" : "Failure",
-      "statusMessage" : "Please Enter a Valid OrderNUmber"
-    }
-
-
-##  Place CO Order - Method - POST
+##  Place CO Order:
 
    This API allows you to place an equity/derivative order to the exchange i.e the place order request typically registers the order with OMS and when it happens successfully, a success response is returned. Successful placement of an order via the API does not imply its successful execution. To be precise, under normal scenarios, the whole flow of order execution starting with order placement, routing to OMS and transfer to the exchange, order execution, and confirmation from exchange happen real time. But due to various reasons like market hours, exchange related checks etc. This may not happen instantly. So when an order is successfully placed the placeOrder API returns an orderNumber in response, and in scenarios as above the actual order status can be checked separately using the orderStatus API call. This is for Placing CO Orders.
 
